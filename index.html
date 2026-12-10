@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XO gaming lounge app</title>
+<meta name="claude:search" content="Bilingual Arabic and English product website for XO, an app that runs gaming lounges: rooms with live session timers, per-minute billing, café orders, waiting groups, WhatsApp invoices, revenue statistics and multiple branches. Dark arcade look with neon face-button colours and a live, ticking mock-up of the app. Also a landing page, product showcase or marketing site.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Exo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing page for lounge owners, confident and playful but exact
+   IDEA the controller's four face buttons: triangle, circle, cross, square each own one pillar of the app
+   PICTURE a live app window with ticking room timers, per-minute cost and a time-up alert
+   COLOUR night #0d1019 ground, app surface #1a1f2c, face-button inks teal, magenta, blue, purple, status green/orange
+   TYPE Exo 2 (the app's own Exo family) for Latin and figures + Cairo for Arabic
+   LAYOUT title across the top, app window full width beneath; phone stacks title, window, chips */
+:root{color-scheme:dark;--bg:#0d1019;--bg2:#121725;--sf:#1a1f2c;--sv:#232939;--ln:#2e3547;--ink:#eef0f6;--mut:#9aa3b8;--tri:#2ee6c5;--cir:#e040fb;--crs:#3b9cff;--sq:#8b5cf6;--sec:#00a2ff;--ok:#2ecc71;--busy:#ff9f1c;--bad:#f85959}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo","Exo 2",system-ui,sans-serif;overflow-x:clip}
+[lang=en] body{font-family:"Exo 2","Cairo",system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.num{font-family:"Exo 2",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.ic{display:inline-grid;place-items:center;flex:none}
+.ic svg{width:100%;height:100%}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px "Exo 2";color:var(--ink)}
+.logo svg{height:36px;width:auto;display:block;overflow:visible}
+.hero-logo{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin-inline:auto;display:grid;place-items:center;pointer-events:none}
+.hero-logo>*{grid-area:1/1}
+.glow{width:80%;height:80%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cir) 45%,transparent),color-mix(in srgb,var(--tri) 18%,transparent) 55%,transparent);animation:pulse 4s ease-in-out infinite}
+.ring{width:96%;height:96%;border-radius:50%;border:2px dashed color-mix(in srgb,var(--tri) 45%,transparent);animation:spin 30s linear infinite}
+.ring.r2{width:78%;height:78%;border:2px dotted color-mix(in srgb,var(--cir) 55%,transparent);animation-duration:22s;animation-direction:reverse}
+.sweep{width:88%;height:88%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,color-mix(in srgb,var(--crs) 70%,transparent) 82%,var(--tri) 88%,transparent 89%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));animation:spin 5s linear infinite}
+.orb{width:100%;height:100%;position:relative;animation:spin 24s linear infinite}
+.orb svg{position:absolute;width:9%;height:9%;animation:spin 24s linear infinite reverse}
+.orb svg:nth-child(1){top:0;left:45.5%}
+.orb svg:nth-child(2){top:45.5%;right:0}
+.orb svg:nth-child(3){bottom:0;left:45.5%}
+.orb svg:nth-child(4){top:45.5%;left:0}
+.lg{width:82%;height:auto;display:block;animation:float 6s ease-in-out infinite;user-select:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(-12px) rotate(-3deg) scale(1)}50%{transform:translateY(12px) rotate(2deg) scale(1.04)}}
+.links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--sf)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:700 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.btn:focus-visible,.chip:focus-visible,.links a:focus-visible{outline:2px solid var(--tri);outline-offset:2px}
+.btn.pri{background:var(--tri);border-color:var(--tri);color:#062720}
+.btn.pri:hover{background:#5ff0d6}
+.lang{min-height:40px;padding:6px 14px}
+.hero{padding-bottom:0;background:radial-gradient(60% 50% at 85% 0%,color-mix(in srgb,var(--cir) 22%,transparent),transparent 70%),radial-gradient(50% 50% at 10% 10%,color-mix(in srgb,var(--tri) 16%,transparent),transparent 70%)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center;margin-bottom:40px}
+.hero-top .cta{margin-top:28px}
+.hero-top .lead{margin-top:16px}
+@media(min-width:761px){.hero{padding-top:0}.hero-top{min-height:calc(100svh - 70px);padding-block:32px;margin-bottom:24px}.hero-top h1{font-size:clamp(44px,5.6vw,80px)}.hero-top .lead{font-size:clamp(17px,1.4vw,20px)}.hero-logo{max-width:min(680px,calc(100svh - 150px))}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;color:var(--mut);font-size:14px}
+.plat span{border:1px solid var(--ln);border-radius:99px;padding:4px 12px}
+.demo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--mut);font-size:14px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:99px;padding:4px 12px}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.app{background:var(--sf);border:1px solid var(--ln);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -20px 80px -30px color-mix(in srgb,var(--tri) 40%,transparent);overflow:hidden;position:relative}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.bar b{font-size:18px}
+.bar .sp{flex:1}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);background:transparent;color:var(--mut);border-radius:99px;padding:4px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:32px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.7;margin:0 5px}
+.kpis{display:flex;gap:18px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+.kpis b{color:var(--ink);font-size:15px;margin:0 6px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px}
+.rm{background:var(--sv);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;grid-template-rows:auto auto auto auto;gap:14px;position:relative;overflow:hidden}
+.rm:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--st)}
+.rm-h{display:flex;align-items:center;gap:8px;min-height:28px}
+.rm-h b{font-size:16px}
+.tag{font:700 11px "Exo 2";border:1px solid var(--ln);border-radius:6px;padding:2px 7px;color:var(--mut)}
+.pill{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--st);background:color-mix(in srgb,var(--st) 14%,transparent);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--st)}
+.rm-v small{display:block;color:var(--mut);font-size:13px}
+.clock{font:800 30px/1.15 "Exo 2";letter-spacing:.02em;color:var(--ink);text-align:start;display:block}
+.rm.late .clock{color:var(--bad)}
+.rm.free .clock{color:var(--ok)}
+.prog{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--st);border-radius:9px}
+.rm-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.rm-f b{color:var(--ink);font-size:15px}
+.act{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer}
+.act.go{background:var(--ok);border-color:var(--ok);color:#06210f}
+.act.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.navb{display:flex;justify-content:space-around;border-top:1px solid var(--ln);padding:10px 8px;color:var(--mut);font-size:12px}
+.navb span{display:grid;justify-items:center;gap:2px}
+.navb .on{color:var(--tri)}
+.navb .ic{width:20px;height:20px}
+.toast{position:absolute;inset-inline-end:18px;bottom:76px;background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(20px);opacity:0;transition:.4s}
+.toast.show{transform:none;opacity:1}
+.toast .ic{width:20px;height:20px}
+.sample{color:var(--mut);font-size:13px;margin-top:10px}
+.pillars{background:var(--bg2);border-block:1px solid var(--ln)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:40px}
+.p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start}
+.pc svg.sh{width:56px;height:56px;margin-bottom:6px}
+.pc p{color:var(--mut);font-size:15px}
+.pc ul{margin:4px 0 0;padding-inline-start:18px;color:var(--ink);font-size:15px;display:grid;gap:4px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.st{display:flex;flex-direction:column;gap:12px;position:relative}
+.st:not(:last-child):after{content:"";position:absolute;top:26px;inset-inline-start:64px;width:calc(100% - 52px);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff 45%,var(--c) 55%,transparent) no-repeat,color-mix(in srgb,var(--c) 50%,transparent);background-size:30% 100%,100% 100%;background-position:-60% 0,0 0;animation:run 5s linear infinite}
+[dir=rtl] .st:not(:last-child):after{animation-name:runR}
+.st:nth-child(2):after{animation-delay:.8s}
+.st:nth-child(3):after{animation-delay:1.6s}
+.st .n{animation:hit 5s ease-out infinite}
+.st:nth-child(2) .n{animation-delay:.8s}
+.st:nth-child(3) .n{animation-delay:1.6s}
+.st:nth-child(4) .n{animation-delay:2.4s}
+@keyframes run{0%{background-position:-60% 0,0 0}16%,100%{background-position:160% 0,0 0}}
+@keyframes runR{0%{background-position:160% 0,0 0}16%,100%{background-position:-60% 0,0 0}}
+@keyframes hit{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}10%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 12px transparent}}
+.fin{position:absolute;top:-2px;inset-inline-start:64px;width:calc(100% - 64px);height:60px;overflow:visible;pointer-events:none}
+[dir=rtl] .fin{transform:scaleX(-1)}
+.fin .sq{fill:none;stroke:url(#finG);stroke-width:3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 5s ease-in-out infinite;animation-delay:2.4s}
+.fin .pop{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center;opacity:0;animation:pop 5s ease-out infinite;animation-delay:2.4s}
+.fin .pop:nth-of-type(2){animation-delay:2.5s}
+.fin .pop:nth-of-type(3){animation-delay:2.6s}
+.fin .pop:nth-of-type(4){animation-delay:2.7s}
+@keyframes draw{0%{stroke-dashoffset:420;opacity:1}20%{stroke-dashoffset:0;opacity:1}60%{stroke-dashoffset:0;opacity:1}75%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pop{0%,18%{opacity:0;transform:scale(0) rotate(-90deg)}26%{opacity:1;transform:scale(1.4) rotate(10deg)}32%{transform:scale(1) rotate(0)}60%{opacity:1;transform:scale(1) translateY(0)}75%,100%{opacity:0;transform:scale(.6) translateY(-14px)}}
+.st .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--c);color:var(--c);position:relative;z-index:1}
+.st .mini{margin-top:auto;border-top:2px solid var(--c)}
+.st .mini .row b{white-space:nowrap}
+.st .n .ic{width:26px;height:26px}
+.st p{color:var(--mut);font-size:15px}
+.mini{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;font-size:14px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.row span:first-child{color:var(--mut)}
+.seg{display:flex;background:var(--sv);border-radius:10px;padding:3px;gap:3px}
+.seg b{flex:1;text-align:center;padding:4px;border-radius:8px;font-size:13px;color:var(--mut)}
+.seg b.on{background:var(--ink);color:var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split .lead{margin-top:16px}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks .ic{width:22px;height:22px;color:var(--tri);margin-top:3px}
+.wa{background:#0b141a;border:1px solid var(--ln);border-radius:22px;padding:18px;max-width:420px;justify-self:center;width:100%}
+.wa-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1f2c34;margin-bottom:14px}
+.wa-h .ic{width:34px;height:34px;border-radius:50%;background:#25d366;color:#0b141a;padding:6px}
+.msg{background:#005c4b;border-radius:12px 0 12px 12px;padding:14px 16px;font-size:14px;display:grid;gap:6px;color:#e9edef}
+[dir=ltr] .msg{border-radius:0 12px 12px 12px}
+.msg hr{border:0;border-top:1px dashed #3d8b7c;margin:4px 0;width:100%}
+.msg .row span:first-child{color:#b6d8cf}
+.msg .tot{font-weight:800;font-size:16px}
+.wa-st{margin-inline-start:auto;color:#25d366;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s}
+.wa.typing-on .wa-st{opacity:1}
+.chat{display:grid}
+.chat>*{grid-area:1/1}
+.typing{align-self:start;justify-self:start;background:#005c4b;border-radius:12px;padding:12px 16px;display:flex;gap:5px;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.wa.typing-on .typing{opacity:1;transform:none}
+.typing i{width:7px;height:7px;border-radius:50%;background:#b6d8cf;animation:dots 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.msg{opacity:0;transform:translateY(10px) scale(.97);transform-origin:top right;transition:opacity .35s,transform .35s}
+[dir=ltr] .msg{transform-origin:top left}
+.wa.show .msg{opacity:1;transform:none}
+.msg{align-self:start}
+.msg .ln:not(.in){display:none}
+.msg .ln.in{animation:lnIn .35s ease-out}
+.msg hr.ln.in{animation:hrIn .5s ease-out;transform-origin:right}
+[dir=ltr] .msg hr.ln.in{transform-origin:left}
+.msg .type.in{animation:typeR 1.1s steps(22)}
+[dir=ltr] .msg .type.in{animation-name:typeL}
+@keyframes lnIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes hrIn{from{transform:scaleX(0)}}
+@keyframes typeR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes typeL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.msg .tot.in .num{animation:bump .5s ease-out}
+@keyframes bump{40%{transform:scale(1.25);color:#2ee6c5}}
+.meta{display:flex;justify-content:flex-end;gap:4px;font-size:11px;color:#b6d8cf}
+.tick{color:#8696a0;letter-spacing:-3px;transition:color .4s}
+.tick.read{color:#53bdeb}
+.wait{background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.wait-h{padding:14px 18px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px}
+.wait-h .ic{width:22px;height:22px;color:var(--busy)}
+.cnt{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--busy);background:color-mix(in srgb,var(--busy) 14%,transparent);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.free-now{margin:16px 18px;background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;transition:opacity .3s,transform .3s}
+.fr-ic{width:40px;height:40px;border-radius:12px;padding:9px;background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.free-now div{flex:1}
+.free-now b{display:block;font-size:15px}
+.free-now small{color:var(--mut);font-size:13px}
+.asg{background:var(--ok);color:#06210f;border:0;border-radius:10px;min-height:38px;padding:8px 16px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.asg:hover{filter:brightness(1.1)}
+.asg:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.done{display:none;margin:16px 18px;border-radius:14px;padding:12px 14px;gap:10px;align-items:center;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);min-height:66px}
+.done .ic{width:24px;height:24px}
+.wait.assigned .free-now{display:none}
+.wait.assigned .done{display:flex}
+.grps{border-top:1px solid var(--ln)}
+.grp{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--ln);transition:opacity .4s,transform .4s,max-height .4s,padding .4s;max-height:90px}
+.grp:first-child{border-top:0}
+.grp.nx{background:color-mix(in srgb,var(--tri) 6%,transparent);box-shadow:inset 3px 0 0 var(--tri)}
+[dir=rtl] .grp.nx{box-shadow:inset -3px 0 0 var(--tri)}
+.grp.gone{opacity:0;transform:translateX(30px);max-height:0;padding-block:0}
+[dir=rtl] .grp.gone{transform:translateX(-30px)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sv);color:var(--c);flex:none}
+.gi{flex:1}
+.gi b{display:block}
+.gi small{color:var(--mut);font-size:13px}
+.nxt{color:var(--tri);font-weight:700}
+.wt{text-align:center;min-width:52px}
+.wt b{display:block;font:800 20px "Exo 2";line-height:1.1}
+.wt small{color:var(--mut);font-size:12px}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.k span{color:var(--mut);font-size:14px}
+.k b{display:block;font:800 clamp(26px,3vw,34px) "Exo 2";margin-top:4px}
+.k em{font-style:normal;font-size:13px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.cb{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.cb h3{font-size:16px;margin-bottom:16px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:220px}
+.bars div{display:grid;gap:6px;justify-items:center;align-self:stretch;align-content:end}
+.bars i{display:block;width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:var(--sv)}
+.bars .hi i{background:linear-gradient(var(--tri),var(--crs))}
+.bars b{font:700 12px "Exo 2"}
+.bars span{font-size:12px;color:var(--mut)}
+.top{display:grid;gap:14px}
+.top .row{font-size:14px}
+.meter{height:8px;border-radius:9px;background:var(--sv);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--c,var(--tri))}
+#stats .k{opacity:0;transform:translateY(24px) scale(.96);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.3,1.3);transition-delay:calc(var(--d)*110ms)}
+#stats.go .k{opacity:1;transform:none}
+#stats .bars i{transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.3,1.4,.4,1);transition-delay:calc(300ms + var(--d)*90ms)}
+#stats .bars b{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;transition-delay:calc(900ms + var(--d)*90ms)}
+#stats.go .bars i,#stats.go .bars b{transform:none;opacity:1}
+#stats .bars .hi i{position:relative;overflow:hidden}
+#stats.go .bars .hi i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.45),transparent);transform:translateY(-100%);animation:shine 2.6s ease-in-out 1.8s infinite}
+@keyframes shine{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+#stats .top>div{opacity:0;transform:translateX(20px);transition:opacity .5s,transform .5s;transition-delay:calc(500ms + var(--d)*120ms)}
+[dir=rtl] #stats .top>div{transform:translateX(-20px)}
+#stats .meter i{transform:scaleX(0);transform-origin:right;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(700ms + var(--d)*120ms)}
+[dir=ltr] #stats .meter i{transform-origin:left}
+#stats.go .top>div,#stats.go .meter i{opacity:1;transform:none}
+#ring{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .4s}
+#stats.go .occ svg{animation:spinIn 1.6s cubic-bezier(.2,.8,.2,1) .4s both}
+@keyframes spinIn{from{transform:rotate(-120deg) scale(.7)}}
+.shapes svg{overflow:visible;transform-origin:center;filter:drop-shadow(0 0 10px currentColor)}
+.shapes svg:nth-child(1){color:var(--tri);animation:sTri 2.8s ease-in-out infinite}
+.shapes svg:nth-child(2){color:var(--cir);animation:sCir 2.8s ease-in-out .35s infinite}
+.shapes svg:nth-child(3){color:var(--crs);animation:sCrs 2.8s ease-in-out .7s infinite}
+.shapes svg:nth-child(4){color:var(--sq);animation:sSq 2.8s ease-in-out 1.05s infinite}
+@keyframes sTri{0%,70%,100%{transform:none}15%{transform:translateY(-18px) rotate(-12deg)}30%{transform:translateY(0) scale(1.15,.85)}40%{transform:translateY(-6px)}}
+@keyframes sCir{0%,70%,100%{transform:none}20%{transform:scale(1.35)}35%{transform:scale(.85)}50%{transform:scale(1.08)}}
+@keyframes sCrs{0%,70%,100%{transform:none}35%{transform:rotate(180deg) scale(1.2)}55%{transform:rotate(360deg)}}
+@keyframes sSq{0%,70%,100%{transform:none}18%{transform:translateY(-14px) rotate(45deg)}36%{transform:translateY(0) rotate(90deg) scale(1.12,.88)}50%{transform:rotate(90deg)}}
+.occ{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--ln)}
+.occ svg{width:84px;height:84px;flex:none}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.mc{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.mc .ic{width:40px;height:40px;border-radius:12px;padding:9px;background:var(--sv);color:var(--c)}
+.mc p{color:var(--mut);font-size:15px}
+.plan{display:grid;gap:6px;margin-top:4px;font-size:13px;color:var(--mut)}
+.ux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.ux div{border-top:2px solid var(--c);padding-top:14px}
+.ux p{color:var(--mut);font-size:15px;margin-top:6px}
+.end{text-align:center;background:radial-gradient(60% 80% at 50% 100%,color-mix(in srgb,var(--sq) 28%,transparent),transparent 70%),var(--bg2);border-top:1px solid var(--ln)}
+.end .lead{margin:16px auto 28px}
+.end .cta{justify-content:center}
+.shapes{display:flex;justify-content:center;gap:18px;margin-bottom:24px}
+.shapes svg{width:34px;height:34px}
+footer{padding:56px max(5vw,16px) 0;border-top:1px solid var(--ln);color:var(--mut);font-size:15px;background:var(--bg)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fbrand svg{height:40px;width:auto;display:block;margin-bottom:14px;overflow:visible}
+.fbrand p{max-width:34ch}
+footer h4{margin:0 0 14px;color:var(--ink);font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none;color:var(--mut)}
+footer a:hover{color:var(--tri)}
+.fwa{display:inline-flex;align-items:center;gap:8px;color:var(--ink)!important;font-weight:700}
+.fwa .ic{width:20px;height:20px;color:#25d366}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding:20px 0;border-top:1px solid var(--ln);font-size:13px}
+.fbot .sh{display:flex;gap:8px}
+.fbot .sh svg{width:16px;height:16px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
+@media(max-width:1000px){.p4,.dash,.ux{grid-template-columns:repeat(2,minmax(0,1fr))}.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}nav .lang{margin-inline-start:auto}}
+@media(max-width:900px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero-logo{order:-1;max-width:340px}.hero-top,.ph,.split,.charts{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st:after,.fin{display:none}}
+@media(max-width:600px){.p4,.dash,.ux,.mg,.flow{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:8px}.rm{padding:12px;gap:10px}.clock{font-size:21px}.tag{display:none}.pill{padding:3px 8px}.kpis{display:none}.bars{gap:5px;height:180px}.bars b{font-size:10px}.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}nav .btn.pri{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}.hero-logo *,.shapes svg,#stats.go .bars .hi i:after,.st:after,.st .n,.fin *{animation:none!important}.fin .sq{stroke-dashoffset:0}.fin .pop{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-tri" viewBox="0 0 40 40"><path d="M20 5 36 33H4Z" fill="none" stroke="var(--tri)" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="s-cir" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="var(--cir)" stroke-width="4"/></symbol>
+  <symbol id="s-crs" viewBox="0 0 40 40"><path d="M8 8 32 32M32 8 8 32" stroke="var(--crs)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="s-sq" viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="2" fill="none" stroke="var(--sq)" stroke-width="4"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="XO">
+      <svg viewBox="0 16 382 94" fill="none" stroke="url(#xoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="XO">
+        <defs><linearGradient id="xoGrad" x1="0" y1="0" x2="382" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2ee6c5"/><stop offset=".35" stop-color="#3b9cff"/><stop offset=".65" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e040fb"/></linearGradient></defs>
+        <path d="M40 28H120C135 28 143 34 146 46L152 86C154 100 146 106 138 104 130 102 124 92 116 82 112 78 106 76 100 76H60C54 76 48 78 44 82 36 92 30 102 22 104 14 106 6 100 8 86L14 46C17 34 25 28 40 28Z"/>
+        <path d="M30 28C33 22 41 21 52 22L55 28M130 28C127 22 119 21 108 22L105 28"/>
+        <path d="M60 28V46Q60 52 66 52H94Q100 52 100 46V28M53 33V38M107 33V38"/>
+        <path d="M32.5 38H39.5V44.5H46V51.5H39.5V58H32.5V51.5H26V44.5H32.5Z"/>
+        <g stroke-width="3"><path d="M124 36 127.5 42H120.5Z"/><circle cx="134" cy="48" r="3.3"/><path d="M121 55 127 61M127 55 121 61"/><rect x="111" y="45" width="6" height="6"/><circle cx="80" cy="64" r="2.5"/></g>
+        <circle cx="60" cy="64" r="8"/><circle cx="100" cy="64" r="8"/>
+        <path d="M180 21.5V104.5"/>
+        <path d="M205 21.5H225.7L242 45.2 258.3 21.5H279L252.4 63 279 104.5H258.3L242 80.8 225.7 104.5H205L231.6 63Z"/>
+        <circle cx="338.5" cy="63" r="41.5"/><circle cx="338.5" cy="63" r="22"/>
+      </svg>
+    </a>
+    <div class="links">
+      <a href="#features" data-en="Features">المميزات</a>
+      <a href="#session" data-en="How It Works">إزاي بيشتغل</a>
+      <a href="#stats" data-en="Reports">التقارير</a>
+      <a href="#manage" data-en="Management">الإدارة</a>
+    </div>
+    <button class="btn lang" id="lang" type="button">English</button>
+    <a class="btn pri" href="#contact" data-en="Request A Demo">اطلب ديمو</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1 data-en="Run Your Gaming Lounge From One Screen">شغّل صالة الألعاب بتاعتك كلها من شاشة واحدة</h1>
+        <p class="lead" data-en="XO tracks every room and live session, bills time to the minute, adds café orders to the bill, manages waiting groups and shows your daily revenue across all your branches.">XO بيتابع كل غرفة وكل جلسة لايف، بيحسب الوقت بالدقيقة، بيضيف طلبات الكافيه على الفاتورة، بينظم المجموعات اللي مستنية، وبيوريك إيراد اليوم في كل فروعك من مكان واحد.</p>
+        <div class="cta">
+          <a class="btn pri" href="#contact" data-en="Request A Demo">اطلب ديمو</a>
+          <a class="btn" href="#features" data-en="See Features">شوف المميزات</a>
+        </div>
+        <div class="plat"><span>Android</span><span>iOS</span><span>Windows</span><span>macOS</span></div>
+      </div>
+      <div class="hero-logo"><div class="glow"></div><div class="ring"></div><div class="sweep"></div><div class="ring r2"></div><div class="orb"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div><img class="lg" src="assets/logo.png" alt="XO"></div>
+    </div>
+
+    <div class="demo"><span class="live" data-en="Live Demo">عرض حي</span><span data-en="Try the filters and watch the timers. Rooms and prices are examples.">جرّب الفلاتر وتابع العدادات. الغرف والأسعار أمثلة.</span></div>
+    <div class="app" aria-label="XO app preview">
+      <div class="bar">
+        <b data-en="Rooms">الغرف</b>
+        <div class="chips" id="chips"></div>
+        <span class="sp"></span>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <div class="rooms" id="rooms"></div>
+      <div class="navb" id="navb"></div>
+      <div class="toast" id="toast" role="status"><span class="ic" data-i="bell"></span><span id="toastT"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band pillars" id="features">
+  <div class="wrap">
+    <div class="ph">
+      <h2 data-en="Four Buttons, Your Whole Lounge">أربع زراير.. صالتك كلها</h2>
+      <p class="lead" data-en="Each face button of the controller owns one part of the work. Together they cover the floor, the café, the numbers and the team.">كل زرار في الدراع مسؤول عن جزء من الشغل: الغرف، الكافيه، الأرقام، والفريق.</p>
+    </div>
+    <div class="p4">
+      <article class="pc"><svg class="sh"><use href="#s-tri"/></svg><h3 data-en="Rooms & Live Sessions">الغرف والجلسات اللايف</h3><p data-en="Start, extend and end sessions with real-time billing.">ابدأ ومدّ وأنهي الجلسات والحساب شغال لحظة بلحظة.</p><ul><li data-en="Single or multi play mode">لعب فردي أو مالتي</li><li data-en="Timed or open sessions">جلسة بوقت محدد أو مفتوحة</li><li data-en="Alert when time is up">تنبيه لما الوقت يخلص</li></ul></article>
+      <article class="pc"><svg class="sh"><use href="#s-cir"/></svg><h3 data-en="Café & Products">الكافيه والمنتجات</h3><p data-en="Add snacks and drinks directly to any session.">ضيف المشروبات والسناكس على أي جلسة مباشرة.</p><ul><li data-en="Categories and products">أقسام ومنتجات</li><li data-en="Quick add to the bill">إضافة سريعة على الفاتورة</li><li data-en="Time + snacks in one total">الوقت والطلبات في إجمالي واحد</li></ul></article>
+      <article class="pc"><svg class="sh"><use href="#s-crs"/></svg><h3 data-en="Reports & Statistics">التقارير والإحصائيات</h3><p data-en="Follow revenue and activity day by day.">تابع الإيراد والنشاط يوم بيوم.</p><ul><li data-en="Today's and live revenue">إيراد النهاردة واللايف</li><li data-en="Last 7 days chart">رسم آخر ٧ أيام</li><li data-en="Occupancy and top rooms">نسبة الإشغال وأكتر الغرف شغل</li></ul></article>
+      <article class="pc"><svg class="sh"><use href="#s-sq"/></svg><h3 data-en="Branches & Team">الفروع والفريق</h3><p data-en="Switch between your branches in one tap.">اتنقل بين فروعك بضغطة واحدة.</p><ul><li data-en="Manager and employee roles">صلاحيات مدير وموظف</li><li data-en="Services and hourly rates per branch">خدمات وأسعار الساعة لكل فرع</li><li data-en="Customers and their sessions">العملاء وجلساتهم</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="session">
+  <div class="wrap">
+    <div class="ph">
+      <h2 data-en="A Session From Start To Checkout">الجلسة من أول ما تبدأ لحد الحساب</h2>
+      <p class="lead" data-en="Four steps, no paper and no guessing. The bill builds itself while they play.">أربع خطوات من غير ورق ولا تخمين. الفاتورة بتتحسب لوحدها وهما بيلعبوا.</p>
+    </div>
+    <div class="flow">
+      <div class="st" style="--c:var(--tri)"><span class="n"><span class="ic" data-i="play"></span></span><h3 data-en="Start">ابدأ</h3><p data-en="Pick the room, single or multi, open time or a set duration, and when to be notified.">اختار الغرفة، فردي ولا مالتي، وقت مفتوح ولا محدد، وامتى يجيلك تنبيه.</p>
+        <div class="mini"><div class="row"><span data-en="Mode">النوع</span><b data-en="Multi · PS5">مالتي · PS5</b></div><div class="row"><span data-en="Duration">المدة</span><b class="num">90 min</b></div><div class="row"><span data-en="Notify after">نبهني بعد</span><b class="num">80 min</b></div></div></div>
+      <div class="st" style="--c:var(--crs)"><span class="n"><span class="ic" data-i="timer"></span></span><h3 data-en="Play">العب</h3><p data-en="The timer runs live and time is billed per minute. Extend with one tap.">العداد شغال لايف والوقت بيتحسب بالدقيقة. مدّ الوقت بضغطة.</p>
+        <div class="mini"><div class="row"><span data-en="Elapsed">الوقت</span><b class="num" id="flowClock">00:47:12</b></div><div class="row"><span data-en="Rate">السعر</span><b class="num">60 EGP / H</b></div><div class="row"><span data-en="So far">لحد دلوقتي</span><b class="num" id="flowCost">48 EGP</b></div></div></div>
+      <div class="st" style="--c:var(--cir)"><span class="n"><span class="ic" data-i="cafe"></span></span><h3 data-en="Order">اطلب</h3><p data-en="Snacks and drinks go straight onto the session's bill.">السناكس والمشروبات بتتضاف على فاتورة الجلسة على طول.</p>
+        <div class="mini"><div class="row"><span data-en="Cola ×2">كولا ×2</span><b class="num">30 EGP</b></div><div class="row"><span data-en="Chips ×1">شيبسي ×1</span><b class="num">15 EGP</b></div><div class="row"><span data-en="Orders total">إجمالي الطلبات</span><b class="num">45 EGP</b></div></div></div>
+      <div class="st" style="--c:var(--sq)"><svg class="fin" viewBox="0 0 300 60" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><linearGradient id="finG" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".6" stop-color="#e040fb"/><stop offset="1" stop-color="#2ee6c5"/></linearGradient></defs><path class="sq" d="M0 30C30 30 40 10 68 12 96 14 86 48 116 48 146 48 134 14 166 16 196 18 188 42 214 36"/><path class="pop" d="M236 10 244 24H228Z" stroke="#2ee6c5"/><circle class="pop" cx="262" cy="34" r="7" stroke="#e040fb"/><path class="pop" d="M232 42 244 54M244 42 232 54" stroke="#3b9cff"/><rect class="pop" x="276" y="8" width="13" height="13" stroke="#8b5cf6"/></svg><span class="n"><span class="ic" data-i="receipt"></span></span><h3 data-en="Checkout">احسب</h3><p data-en="End the session, close the invoice and send it to the customer on WhatsApp.">أنهي الجلسة، اقفل الفاتورة وابعتها للعميل على واتساب.</p>
+        <div class="mini"><div class="row"><span data-en="Session">الجلسة</span><b class="num">90 EGP</b></div><div class="row"><span data-en="Orders">الطلبات</span><b class="num">45 EGP</b></div><div class="row"><span data-en="Total">الإجمالي</span><b class="num" style="color:var(--tri)">135 EGP</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2);border-block:1px solid var(--ln)">
+  <div class="wrap split">
+    <div>
+      <h2 data-en="The Invoice Lands On Their Phone">الفاتورة بتوصل على موبايل العميل</h2>
+      <p class="lead" data-en="Type the customer's mobile number and XO opens WhatsApp with a clean receipt: room, time, orders and total. No printer needed.">اكتب رقم موبايل العميل وXO يفتح واتساب برسالة فاتورة مرتبة: الغرفة، الوقت، الطلبات والإجمالي. من غير طابعة.</p>
+      <ul class="ticks">
+        <li><span class="ic" data-i="check"></span><span data-en="Egyptian mobile numbers are checked before sending">رقم الموبايل المصري بيتراجع قبل الإرسال</span></li>
+        <li><span class="ic" data-i="check"></span><span data-en="If WhatsApp isn't installed, the message is copied for you">لو واتساب مش موجود، الرسالة بتتنسخ تلقائياً</span></li>
+        <li><span class="ic" data-i="check"></span><span data-en="Share the receipt any other way you like">شارك الفاتورة بأي طريقة تانية</span></li>
+      </ul>
+    </div>
+    <div class="wa" id="wa">
+      <div class="wa-h"><span class="ic" data-i="wa"></span><div><b data-en="XO Lounge">صالة XO</b><br><small style="color:var(--mut)" class="num">+20 120 174 2990</small></div><span class="wa-st" data-en="typing…">بيكتب…</span></div>
+      <div class="chat">
+        <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="msg" id="waMsg">
+          <b class="ln type" data-en="Welcome To XO Lounge">أهلاً بيك في صالة XO</b>
+          <div class="row ln"><span data-en="Session">الجلسة</span><span class="num">#1048</span></div>
+          <div class="row ln"><span data-en="Room">الغرفة</span><span data-en="Room 1 · PS5 · Multi">غرفة 1 · PS5 · مالتي</span></div>
+          <div class="row ln"><span data-en="Duration">المدة</span><span class="num">1:30</span></div>
+          <hr class="ln">
+          <div class="row ln"><span data-en="Time (60/H)">الوقت (60/س)</span><span class="num">90 EGP</span></div>
+          <div class="row ln"><span data-en="Snacks">طلبات</span><span class="num">45 EGP</span></div>
+          <hr class="ln">
+          <div class="row tot ln"><span data-en="Total">الإجمالي</span><span class="num" id="waTot">135 EGP</span></div>
+          <small class="ln type" style="color:#b6d8cf" data-en="Thank You For Your Visit, See You Soon!">شكراً لزيارتك، نشوفك قريب!</small>
+          <div class="meta ln"><span class="num">20:10</span><span class="tick" id="waTick">✓✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="wait" id="wait">
+      <div class="wait-h"><span class="ic" data-i="people"></span><b data-en="Waiting Groups">المجموعات المنتظرة</b><span class="cnt"><span class="num" id="wCnt">3</span> <span data-en="waiting">مستنيين</span></span></div>
+      <div class="free-now" id="wFree"><span class="fr-ic ic" data-i="room"></span><div><b data-en="Room 3 is free now">غرفة 3 فاضية دلوقتي</b><small data-en="PS4 · fits up to 4 players">PS4 · تكفي لحد 4 لاعبين</small></div><button class="asg" id="wAsg" type="button" data-en="Assign">تسكين</button></div>
+      <div class="done" id="wDone" role="status"><span class="ic" data-i="check"></span><span data-en="Karim & friends started in Room 3">كريم وصحابه بدأوا في غرفة 3</span></div>
+      <div class="grps" id="wList">
+        <div class="grp nx"><span class="av" style="--c:var(--tri)">K</span><div class="gi"><b data-en="Karim & friends">كريم وصحابه</b><small><span class="num">4</span> <span data-en="players">لاعبين</span> · <span class="nxt" data-en="Next">التالي</span></small></div><div class="wt"><b class="num">12</b><small data-en="min">دقيقة</small></div></div>
+        <div class="grp"><span class="av" style="--c:var(--cir)">Y</span><div class="gi"><b data-en="Youssef">يوسف</b><small><span class="num">2</span> <span data-en="players">لاعبين</span></small></div><div class="wt"><b class="num">6</b><small data-en="min">دقيقة</small></div></div>
+        <div class="grp"><span class="av" style="--c:var(--crs)">O</span><div class="gi"><b data-en="Omar">عمر</b><small><span class="num">1</span> <span data-en="player">لاعب</span></small></div><div class="wt"><b class="num">2</b><small data-en="min">دقيقة</small></div></div>
+      </div>
+    </div>
+    <div>
+      <h2 data-en="Full House? Nobody Gets Lost">الصالة مليانة؟ محدش هيضيع</h2>
+      <p class="lead" data-en="When every room is busy, add the group to the waiting list. XO shows which room frees next and lets you assign the group the moment it's free.">لما كل الغرف تبقى مشغولة، ضيف المجموعة لقايمة الانتظار. XO بيوريك أنهي غرفة هتفضى الأول ويخليك تسكّن المجموعة أول ما تفضى.</p>
+      <ul class="ticks">
+        <li><span class="ic" data-i="check"></span><span data-en="Group name and number of players">اسم المجموعة وعدد اللاعبين</span></li>
+        <li><span class="ic" data-i="check"></span><span data-en="Waiting time counted for every group">وقت الانتظار محسوب لكل مجموعة</span></li>
+        <li><span class="ic" data-i="check"></span><span data-en="Rooms too small for the group are flagged">الغرف الصغيرة على عدد اللاعبين بتتعلّم</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stats" style="background:var(--bg2);border-block:1px solid var(--ln)">
+  <div class="wrap">
+    <div class="ph">
+      <h2 data-en="Know Your Numbers Before You Close">اعرف أرقامك قبل ما تقفل</h2>
+      <p class="lead" data-en="Today's revenue, live revenue from running sessions, the last 7 days, occupancy and your busiest rooms, on one dashboard.">إيراد النهاردة، الإيراد اللايف من الجلسات الشغالة، آخر ٧ أيام، الإشغال وأكتر الغرف شغل، في شاشة واحدة.</p>
+    </div>
+    <div class="dash" id="kgrid"></div>
+    <div class="charts">
+      <div class="cb"><h3 data-en="Revenue, Last 7 Days (EGP)">الإيراد آخر ٧ أيام (جنيه)</h3><div class="bars" id="bars"></div></div>
+      <div class="cb">
+        <div class="occ"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--sv)" stroke-width="10"/><circle id="ring" cx="42" cy="42" r="34" fill="none" stroke="var(--busy)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 42 42)"/><text id="ringT" x="42" y="48" text-anchor="middle" fill="var(--ink)" font-family="Exo 2" font-weight="800" font-size="18"></text></svg><div><h3 data-en="Rooms Occupancy">إشغال الغرف</h3><p style="color:var(--mut);font-size:14px" id="occT"></p></div></div>
+        <h3 data-en="Top Rooms Today">أكتر الغرف شغل النهاردة</h3>
+        <div class="top" id="toprooms"></div>
+      </div>
+    </div>
+    <p class="sample" data-en="Sample figures for illustration.">أرقام للتوضيح.</p>
+  </div>
+</section>
+
+<section class="band" id="manage">
+  <div class="wrap">
+    <div class="ph">
+      <h2 data-en="Everything The Manager Sets Up">كل حاجة المدير بيظبطها</h2>
+      <p class="lead" data-en="Set up branches, rooms and prices once. Your staff just start sessions.">ظبّط الفروع والغرف والأسعار مرة واحدة، والموظفين عليهم يبدأوا الجلسات بس.</p>
+    </div>
+    <div class="mg">
+      <div class="mc" style="--c:var(--tri)"><span class="ic" data-i="store"></span><h3 data-en="Branches">الفروع</h3><p data-en="Add branches with name, city and address in Arabic and English, and switch between them in one tap.">ضيف فروع بالاسم والمدينة والعنوان بالعربي والإنجليزي، واتنقل بينهم بضغطة.</p></div>
+      <div class="mc" style="--c:var(--crs)"><span class="ic" data-i="console"></span><h3 data-en="Rooms & Services">الغرف والخدمات</h3><p data-en="Each room gets its console, capacity and services with single and multi hourly prices.">كل غرفة ليها جهازها وسعتها وخدماتها بسعر الساعة فردي ومالتي.</p></div>
+      <div class="mc" style="--c:var(--cir)"><span class="ic" data-i="category"></span><h3 data-en="Categories & Products">الأقسام والمنتجات</h3><p data-en="Build the café menu with categories, items and prices.">اعمل منيو الكافيه بالأقسام والأصناف والأسعار.</p></div>
+      <div class="mc" style="--c:var(--busy)"><span class="ic" data-i="person"></span><h3 data-en="Customers">العملاء</h3><p data-en="Save customers, search by name or phone and assign them to sessions.">سجّل العملاء، دوّر بالاسم أو الرقم، واربطهم بالجلسات.</p></div>
+      <div class="mc" style="--c:var(--sq)"><span class="ic" data-i="people"></span><h3 data-en="Team Roles">صلاحيات الفريق</h3><p data-en="Managers control setup and reports; employees are linked to their branch and run the floor.">المدير بيتحكم في الإعدادات والتقارير، والموظف مربوط بفرعه وبيشغّل الصالة.</p></div>
+      <div class="mc" style="--c:var(--ok)"><span class="ic" data-i="crown"></span><h3 data-en="Subscription">الاشتراك</h3><p data-en="See your current plan, days left and payment history.">شوف باقتك الحالية والأيام الفاضلة وسجل الدفع.</p>
+        <div class="plan"><div class="row"><span data-en="Day 18 of 30">يوم 18 من 30</span><span class="num">60%</span></div><div class="meter" style="--c:var(--ok)"><i style="width:60%"></i></div></div></div>
+    </div>
+    <div class="ux">
+      <div style="--c:var(--tri)"><h3 data-en="Arabic & English">عربي وإنجليزي</h3><p data-en="Full right-to-left layout for Arabic.">واجهة كاملة من اليمين للشمال للعربي.</p></div>
+      <div style="--c:var(--cir)"><h3 data-en="Dark & Light">داكن وفاتح</h3><p data-en="Pick the theme that suits your counter.">اختار الثيم اللي يناسب مكانك.</p></div>
+      <div style="--c:var(--crs)"><h3 data-en="Sort & Filter">ترتيب وفلترة</h3><p data-en="Filter rooms by status and sort live sessions by what ends first.">فلتر الغرف بالحالة ورتّب الجلسات باللي هيخلص الأول.</p></div>
+      <div style="--c:var(--sq)"><h3 data-en="Phone, Tablet, PC">موبايل وتابلت وكمبيوتر</h3><p data-en="Run it on the counter PC or carry it on your phone.">شغّله على كمبيوتر الكاشير أو خده معاك على الموبايل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end" id="contact">
+  <div class="wrap">
+    <div class="shapes"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div>
+    <h2 data-en="Ready To Run Your Lounge With XO?">جاهز تشغّل صالتك بـ XO؟</h2>
+    <p class="lead" data-en="Contact the XO team to activate a package for your account and get your branches set up.">تواصل مع فريق XO عشان نفعّل باقة لحسابك ونجهّز فروعك.</p>
+    <div class="cta"><a class="btn pri" href="https://wa.me/201201742990" target="_blank" rel="noopener" data-en="Request A Demo On WhatsApp">اطلب ديمو على واتساب</a><a class="btn" href="#features" data-en="Back To Features">ارجع للمميزات</a></div>
+    <p class="sample num" style="margin-top:16px">+20 120 174 2990</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><svg viewBox="0 16 382 94" fill="none" stroke="url(#xoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="XO">
+        
+        <path d="M40 28H120C135 28 143 34 146 46L152 86C154 100 146 106 138 104 130 102 124 92 116 82 112 78 106 76 100 76H60C54 76 48 78 44 82 36 92 30 102 22 104 14 106 6 100 8 86L14 46C17 34 25 28 40 28Z"/>
+        <path d="M30 28C33 22 41 21 52 22L55 28M130 28C127 22 119 21 108 22L105 28"/>
+        <path d="M60 28V46Q60 52 66 52H94Q100 52 100 46V28M53 33V38M107 33V38"/>
+        <path d="M32.5 38H39.5V44.5H46V51.5H39.5V58H32.5V51.5H26V44.5H32.5Z"/>
+        <g stroke-width="3"><path d="M124 36 127.5 42H120.5Z"/><circle cx="134" cy="48" r="3.3"/><path d="M121 55 127 61M127 55 121 61"/><rect x="111" y="45" width="6" height="6"/><circle cx="80" cy="64" r="2.5"/></g>
+        <circle cx="60" cy="64" r="8"/><circle cx="100" cy="64" r="8"/>
+        <path d="M180 21.5V104.5"/>
+        <path d="M205 21.5H225.7L242 45.2 258.3 21.5H279L252.4 63 279 104.5H258.3L242 80.8 225.7 104.5H205L231.6 63Z"/>
+        <circle cx="338.5" cy="63" r="41.5"/><circle cx="338.5" cy="63" r="22"/>
+      </svg><p data-en="Smart management for gaming lounges: rooms, live sessions, café orders and revenue in one app.">إدارة ذكية لصالات الألعاب: الغرف والجلسات اللايف وطلبات الكافيه والإيراد في تطبيق واحد.</p></div>
+      <div><h4 data-en="Product">المنتج</h4><ul><li><a href="#features" data-en="Features">المميزات</a></li><li><a href="#session" data-en="How It Works">إزاي بيشتغل</a></li><li><a href="#stats" data-en="Reports">التقارير</a></li><li><a href="#manage" data-en="Management">الإدارة</a></li></ul></div>
+      <div><h4 data-en="Platforms">المنصات</h4><ul><li>Android</li><li>iOS</li><li>Windows</li><li>macOS</li></ul></div>
+      <div><h4 data-en="Contact">تواصل معانا</h4><ul><li><a class="fwa" href="https://wa.me/201201742990" target="_blank" rel="noopener"><span class="ic" data-i="wa"></span><span class="num">+20 120 174 2990</span></a></li><li data-en="Contact the XO team to activate a package for your account.">كلّم فريق XO عشان نفعّل باقة لحسابك.</li></ul></div>
+    </div>
+    <div class="fbot"><span>© <span class="num">2026</span> XO · <span data-en="All Rights Reserved">جميع الحقوق محفوظة</span></span><span class="sh"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></span></div>
+  </div>
+</footer>
+
+<script>
+{
+const P={timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',cafe:'<path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',chart:'<path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-3"/>',store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-5h4v5"/>',people:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',wa:'<path d="M3 21l1.65-4.77A9 9 0 1 1 7.8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-1.75-1-1 .75a4 4 0 0 1-2-2l.75-1-1-1.75L9 9.5z"/>',console:'<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><path d="M16 10.5h.01M18.5 13.5h.01"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',category:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',crown:'<path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M2 8c0-2.2.7-4.3 2-6"/><path d="M22 8a10 10 0 0 0-2-6"/>',play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',room:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M14 12h.01"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
+const paintIcons=()=>document.querySelectorAll('[data-i]').forEach(e=>{if(!e.firstChild)e.innerHTML=ic(e.dataset.i)});
+
+let lang='ar';
+try{lang=localStorage.getItem('xo-lang')||'ar'}catch(e){}
+const L=(ar,en)=>lang==='en'?en:ar;
+const t0=Date.now();
+const now=()=>(Date.now()-t0)/1000;
+const rooms=[
+  {ar:'غرفة 1',en:'Room 1',ps:'PS5',m:'multi',rate:60,el:52*60+14,snack:45},
+  {ar:'غرفة 2',en:'Room 2',ps:'PS5',m:'single',rate:40,el:78*60+40,dur:90*60,snack:20},
+  {ar:'غرفة 3',en:'Room 3',ps:'PS4',m:'single',rate:30},
+  {ar:'غرفة 4',en:'Room 4',ps:'PS5',m:'multi',rate:60,el:59*60+52,dur:60*60,snack:0},
+  {ar:'غرفة 5',en:'Room 5',ps:'PS4',m:'multi',rate:45},
+  {ar:'غرفة 6',en:'Room 6',ps:'PS5',m:'single',rate:40,el:14*60+5,snack:15}
+];
+let filter='all',toasted=false;
+const pad=n=>String(n).padStart(2,'0');
+const hms=s=>{s=Math.max(0,Math.floor(s));return `${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`};
+const cost=r=>Math.ceil((r.el+now())/60)*r.rate/60;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+function chips(){
+  const busy=rooms.filter(r=>r.el!=null).length;
+  const c=[['all',L('الكل','All'),rooms.length],['free',L('متاحة','Available'),rooms.length-busy],['busy',L('مشغولة','Busy'),busy]];
+  document.getElementById('chips').innerHTML=c.map(([k,l,n])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l}<i class="num">${n}</i></button>`).join('');
+}
+function roomsHTML(){
+  return rooms.filter(r=>filter==='all'||(filter==='busy')===(r.el!=null)).map(r=>{
+    const mode=r.m==='multi'?L('مالتي','Multi'):L('فردي','Single');
+    const head=(pill)=>`<div class="rm-h"><b>${L(r.ar,r.en)}</b><span class="tag">${r.ps}</span><span class="pill">${pill}</span></div>`;
+    const players=r.m==='multi'?L('حتى 4 لاعبين','Up To 4 Players'):L('لاعب واحد','1 Player');
+    if(r.el==null)return `<div class="rm free" style="--st:var(--ok)">${head(L('متاحة','Available'))}<div class="rm-v"><small>${L('سعر الساعة','Per Hour')} · ${mode}</small><span class="clock num">${r.rate} EGP</span><div class="prog" style="visibility:hidden"></div></div><div class="rm-f"><span>${players}</span><b>${r.ps}</b></div><button type="button" class="act go">${L('ابدأ جلسة','Start Session')}</button></div>`;
+    const e=r.el+now(),left=r.dur?r.dur-e:null,late=left!=null&&left<=0;
+    const clock=left==null?hms(e):late?'+'+hms(-left):hms(left);
+    const sub=left==null?L('وقت مفتوح','Open Time'):late?L('وقت زيادة','Overtime'):L('متبقي','Remaining');
+    const pct=r.dur?Math.min(100,e/r.dur*100):0;
+    return `<div class="rm${late?' late':''}" style="--st:var(${late?'--bad':'--busy'})">${head(late?L('الوقت خلص','Time Is Up'):L('مشغولة','Busy'))}<div class="rm-v"><small>${sub} · ${mode}</small><span class="clock num">${clock}</span><div class="prog"${r.dur?'':' style="visibility:hidden"'}><i style="width:${pct}%"></i></div></div><div class="rm-f"><span>${L('الإجمالي الحالي','Total Now')}</span><b class="num">${fmt(cost(r)+(r.snack||0))} EGP</b></div><button type="button" class="act${late?' stop':''}">${L('إنهاء الجلسة','End Session')}</button></div>`;
+  }).join('');
+}
+function kpis(){
+  const busy=rooms.filter(r=>r.el!=null);
+  const live=busy.reduce((a,r)=>a+cost(r)+(r.snack||0),0);
+  document.getElementById('kpis').innerHTML=`<span>${L('جلسات شغالة','Active Sessions')}<b class="num">${busy.length}</b></span><span>${L('إيراد لايف','Live Revenue')}<b class="num">${fmt(live)} EGP</b></span>`;
+}
+function tick(){
+  document.getElementById('rooms').innerHTML=roomsHTML();
+  kpis();
+  const r4=rooms[3];
+  if(!toasted&&r4.el+now()>=r4.dur){toasted=true;showToast()}
+  const f=47*60+12+now();
+  document.getElementById('flowClock').textContent=hms(f);
+  document.getElementById('flowCost').textContent=fmt(Math.ceil(f/60))+' EGP';
+}
+function showToast(){
+  const t=document.getElementById('toast');
+  document.getElementById('toastT').textContent=L('الوقت خلص في غرفة 4','Time Is Up For Room 4');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),6000);
+}
+function navb(){
+  const n=[['room',L('الغرف','Rooms'),1],['timer',L('اللايف','Live')],['people',L('الانتظار','Waiting')],['chart',L('الملخص','Summary')],['gear',L('الإعدادات','Settings')]];
+  document.getElementById('navb').innerHTML=n.map(([i,l,on])=>`<span class="${on?'on':''}"><span class="ic">${ic(i)}</span>${l}</span>`).join('');
+}
+const week=[1850,2120,1640,2480,3120,3560,2340];
+function stats(){
+  const daysAr=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة'],daysEn=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+  const k=[[L('إيراد النهاردة','Today\'s Revenue'),'2,340',L('جنيه','EGP')],[L('جلسات النهاردة','Sessions Today'),'27',L('جلسة','Sessions')],[L('إيراد لايف','Live Revenue'),'412',L('من 4 جلسات شغالة','From 4 Running Sessions')],[L('متوسط الجلسة','Average Session'),'1:24',L('ساعة','Hours')]];
+  document.getElementById('kgrid').innerHTML=k.map(([a,b,c],i)=>`<div class="k" style="--d:${i}"><span>${a}</span><b class="num" style="text-align:start" data-v="${b}">${b}</b><em>${c}</em></div>`).join('');
+  const mx=Math.max(...week);
+  document.getElementById('bars').innerHTML=week.map((v,i)=>`<div class="${v===mx?'hi':''}" style="--d:${i}"><b class="num">${(v/1000).toFixed(1)}k</b><i style="height:${Math.round(v/mx*150)}px"></i><span>${lang==='en'?daysEn[i]:daysAr[i]}</span></div>`).join('');
+  const top=[[L('غرفة 1','Room 1'),'4:20',87,'--tri'],[L('غرفة 4','Room 4'),'3:45',75,'--crs'],[L('غرفة 2','Room 2'),'3:10',63,'--cir'],[L('غرفة 6','Room 6'),'2:05',42,'--sq']];
+  document.getElementById('toprooms').innerHTML=top.map(([n,h,p,c],i)=>`<div style="--d:${i}"><div class="row"><span>${n}</span><b class="num">${h} ${L('س','H')}</b></div><div class="meter" style="--c:var(${c})"><i style="width:${p}%"></i></div></div>`).join('');
+  const occ=4/6,C=2*Math.PI*34,ring=document.getElementById('ring');
+  ring.setAttribute('stroke-dasharray',`${C*occ} ${C}`);
+  ring.style.strokeDashoffset=document.getElementById('stats').classList.contains('go')?0:C*occ;
+  document.getElementById('ringT').textContent=Math.round(occ*100)+'%';
+  document.getElementById('occT').textContent=L('4 غرف مشغولة من 6','4 Of 6 Rooms Busy');
+}
+function applyLang(){
+  const h=document.documentElement;
+  h.lang=lang;h.dir=lang==='en'?'ltr':'rtl';
+  document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=lang==='en'?e.dataset.en:e.dataset.ar});
+  document.getElementById('lang').textContent=lang==='en'?'العربية':'English';
+  chips();navb();stats();tick();
+}
+document.getElementById('lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('xo-lang',lang)}catch(e){}applyLang()});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;chips();tick()});
+{
+  const wa=document.getElementById('wa'),lines=[...wa.querySelectorAll('.ln')],tot=document.getElementById('waTot'),tick=document.getElementById('waTick');
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const finalState=()=>{wa.classList.add('show');lines.forEach(l=>l.classList.add('in'));tick.classList.add('read')};
+  const count=async()=>{const t0=performance.now(),d=700;let p=0;while(p<1){p=Math.min(1,(performance.now()-t0)/d);tot.textContent=Math.round(135*(1-(1-p)**3))+' EGP';await wait(30)}};
+  const play=async()=>{
+    for(;;){
+      const chat=wa.querySelector('.chat');chat.style.minHeight='';wa.classList.add('show');lines.forEach(l=>l.classList.add('in'));tot.textContent='135 EGP';chat.style.minHeight=chat.offsetHeight+'px';
+      wa.classList.remove('show');lines.forEach(l=>l.classList.remove('in'));tick.classList.remove('read');tot.textContent='0 EGP';
+      await wait(700);
+      wa.classList.add('typing-on');
+      await wait(1600);
+      wa.classList.remove('typing-on');wa.classList.add('show');
+      await wait(250);
+      for(const l of lines){
+        l.classList.add('in');
+        if(l.classList.contains('tot'))await count();
+        await wait(l.classList.contains('type')?1100:320);
+      }
+      await wait(700);
+      tick.classList.add('read');
+      await wait(4500);
+    }
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finalState();else play();
+}
+{
+  const w=document.getElementById('wait'),btn=document.getElementById('wAsg'),cnt=document.getElementById('wCnt'),first=w.querySelector('.grp.nx'),second=first.nextElementSibling;
+  let busy=false;
+  btn.addEventListener('click',()=>{
+    if(busy)return;busy=true;
+    first.classList.add('gone');w.classList.add('assigned');cnt.textContent='2';
+    setTimeout(()=>second.classList.add('nx'),350);
+    setTimeout(()=>{first.classList.remove('gone');second.classList.remove('nx');w.classList.remove('assigned');cnt.textContent='3';busy=false},3800);
+  });
+}
+{
+  const st=document.getElementById('stats');
+  const countK=()=>document.querySelectorAll('#kgrid b[data-v]').forEach((b,i)=>{
+    const v=b.dataset.v,isT=v.includes(':'),target=isT?(+v.split(':')[0])*60+(+v.split(':')[1]):+v.replace(/,/g,'');
+    const t0=performance.now()+i*110,d=1300;
+    const step=now=>{const p=Math.max(0,Math.min(1,(now-t0)/d)),e=1-(1-p)**3,x=Math.round(target*e);b.textContent=isT?`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`:x.toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+  const go=()=>{st.classList.add('go');document.getElementById('ring').style.strokeDashoffset=0};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))go();
+  else{const io=new IntersectionObserver((es)=>{if(es.some(e=>e.isIntersecting)){go();countK();io.disconnect()}},{threshold:.2});io.observe(st)}
+}
+paintIcons();
+applyLang();
+setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
