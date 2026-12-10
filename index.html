@@ -282,8 +282,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .end{text-align:center;background:var(--bg2);border-top:1px solid var(--ln);position:relative;overflow:hidden;isolation:isolate}
 .end .wrap{position:relative;z-index:1}
 .end:before,.end:after{content:"";position:absolute;z-index:0;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;will-change:transform}
-.end:before{left:15%;top:35%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sq) 45%,transparent),transparent);animation:glowA 9s ease-in-out infinite alternate}
-.end:after{left:30%;top:55%;width:55%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cir) 26%,transparent),color-mix(in srgb,var(--tri) 10%,transparent) 55%,transparent);animation:glowB 12s ease-in-out infinite alternate}
+.end:before{left:15%;top:35%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sq) 45%,transparent),transparent);animation:glowA 3.5s ease-in-out infinite alternate}
+.end:after{left:30%;top:55%;width:55%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cir) 26%,transparent),color-mix(in srgb,var(--tri) 10%,transparent) 55%,transparent);animation:glowB 4.5s ease-in-out infinite alternate}
 @keyframes glowA{0%{transform:translate(-18%,0) scale(1)}50%{transform:translate(10%,-12%) scale(1.15)}100%{transform:translate(22%,6%) scale(.9)}}
 @keyframes glowB{0%{transform:translate(20%,-6%) scale(.9)}50%{transform:translate(-14%,-16%) scale(1.2)}100%{transform:translate(-24%,4%) scale(1)}}
 .end .lead{margin:16px auto 28px}
