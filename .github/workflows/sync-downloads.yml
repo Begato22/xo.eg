@@ -1,0 +1,51 @@
+name: Sync app downloads
+
+# The app builds are published to Google Drive, which shows a warning page
+# before APK downloads. This copies them to the "app" release, whose links
+# download with one click. A file is uploaded only when its content changed.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/sync-downloads.yml]
+
+permissions:
+  contents: write
+
+concurrency: sync-downloads
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Copy new builds from Drive to the release
+        run: |
+          set -euo pipefail
+          gh release view app >/dev/null 2>&1 || gh release create app --title "XO App" --notes "Latest XO app builds."
+
+          sync() {
+            local name="$1" id="$2" old new
+            curl -fsSL --retry 3 --max-time 240 -o "$name" \
+              "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            # Drive answers with an HTML page when a file is not available.
+            unzip -tqq "$name" || { echo "::error::$name from Drive is not a valid build"; return 1; }
+            new="sha256:$(sha256sum "$name" | cut -d' ' -f1)"
+            old=$(gh api "repos/$GH_REPO/releases/tags/app" --jq ".assets[] | select(.name==\"$name\") | .digest")
+            if [ "$new" = "$old" ]; then echo "$name: unchanged"; return 0; fi
+            gh release upload app "$name" --clobber
+            echo "$name: updated"
+          }
+
+          failed=0
+          for item in \
+            xo-android-arm64.apk:1o9BaRulZf6celhxg-tpk6l_15d6Or4o4 \
+            xo-android-arm32.apk:1guHu0Sv1zohVqnVIWHLbZVKBhlIIR9aL \
+            xo-windows.zip:1E5pdm6R610fROd_tDk91gcPlrLp4cVnd; do
+            ( sync "${item%%:*}" "${item#*:}" ) || failed=1
+          done
+          exit $failed
