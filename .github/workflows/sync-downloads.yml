@@ -37,7 +37,7 @@ jobs:
             new="sha256:$(sha256sum "$name" | cut -d' ' -f1)"
             old=$(gh api "repos/$GH_REPO/releases/tags/app" --jq ".assets[] | select(.name==\"$name\") | .digest")
             if [ "$new" = "$old" ]; then echo "$name: unchanged"; return 0; fi
-            gh release upload app "$name" --clobber
+            gh release upload app "$name" --clobber || return 1
             echo "$name: updated"
           }
 
