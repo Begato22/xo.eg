@@ -135,8 +135,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .sum .chev{width:18px;height:18px}
 .kpis{display:flex;gap:18px;color:var(--mut);font-size:13px;flex-wrap:wrap}
 .kpis b{color:var(--ink);font-size:15px;margin:0 6px}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px;padding:18px 26px 26px;align-items:start}
-.rm{--st:var(--ok);background:#1b2130;border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px;padding:18px 26px 26px;grid-auto-rows:1fr}
+.rm{--st:var(--ok);background:#1b2130;border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.rm.free{grid-template-rows:auto 1fr}
 .rm-h{display:flex;align-items:center;gap:12px}
 .rm-ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--st);background:color-mix(in srgb,var(--st) 16%,#1b2130)}
 .rm-ic svg{width:26px;height:26px}
@@ -146,11 +147,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .pill{flex:none;font-size:13px;font-weight:700;color:var(--st);background:color-mix(in srgb,var(--st) 12%,transparent);border:1px solid var(--st);border-radius:99px;padding:3px 11px;white-space:nowrap}
 .lbl{display:block;white-space:nowrap;line-height:1.4;font:700 11px "Exo 2",Cairo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .egp{font:600 12px "Exo 2",system-ui,sans-serif;color:var(--mut);margin-inline-start:4px}
-.rm-p{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.rm-p .v{font:700 22px "Exo 2",system-ui,sans-serif;white-space:nowrap}
+.rm-p{display:flex;flex-direction:column;gap:14px}.rm-p>div{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#151a25;border-radius:12px;padding:14px 16px}
+.rm-p .v{font:700 28px "Exo 2",system-ui,sans-serif;white-space:nowrap}
 .act{min-height:44px;border-radius:10px;border:0;background:var(--sec);color:#fff;font:700 15px inherit;font-family:inherit;padding:8px 22px;cursor:pointer;white-space:nowrap}
 .act:hover{filter:brightness(1.1)}
-.panel{background:#151a25;border-radius:12px;padding:14px 16px 12px;display:grid;gap:10px}
+.panel{background:#151a25;border-radius:12px;padding:14px 16px 12px;display:grid;gap:10px;align-content:space-between}
 .panel .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
 .panel .so{text-align:end;flex:none}
 .panel .so .v{font:700 19px "Exo 2",system-ui,sans-serif}
@@ -379,6 +380,27 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .hr small{font-size:10px;color:var(--mut)}
 .hr>span:last-child{font-size:12px;font-weight:700}
 @media(max-width:760px){.nw{grid-template-columns:minmax(0,1fr)}}
+.upd{padding-top:0}
+.sv{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;padding:28px 32px 34px;border-radius:24px;border:1px solid var(--ln);background:radial-gradient(50% 130% at 0% 0%,color-mix(in srgb,var(--tri) 16%,transparent),transparent 70%),radial-gradient(50% 130% at 100% 100%,color-mix(in srgb,var(--sq) 24%,transparent),transparent 70%),var(--sf)}
+.sv-l{display:flex;align-items:center;gap:20px}
+.sv-c{width:80px;height:80px;flex:none}
+.sv-c svg{width:100%;height:100%;display:block;overflow:visible}
+.sv-c .syn{transform-origin:40px 40px;animation:syn 4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes syn{60%,100%{transform:rotate(360deg)}}
+.sv-l h2{font-size:clamp(24px,2.8vw,34px)}
+.sv-ago{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:99px;padding:3px 12px}
+.sv-t{display:flex;align-items:stretch;gap:10px}
+.sv-k{display:grid;gap:2px;align-content:center;padding:14px 22px;border-radius:16px;background:var(--bg);border:1px solid var(--ln)}
+.sv-k b{font:800 26px/1.3 "Exo 2",Cairo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sv-k small{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+.sv-p{position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--tri),var(--crs),var(--sq),var(--cir))}
+#update.go .sv-k{animation:svIn .6s cubic-bezier(.2,.9,.3,1.3) calc(var(--d)*110ms) both}
+#update.go .sv-p{transform-origin:left;animation:hrIn 1.4s ease-out both}
+[dir=rtl] #update.go .sv-p{transform-origin:right}
+@keyframes svIn{from{opacity:0;transform:perspective(500px) rotateX(-80deg) translateY(-10px)}}
+@media(max-width:1000px){.sv{grid-template-columns:minmax(0,1fr)}.sv-k{flex:1}}
+@media(max-width:600px){.sv{padding:18px 16px 22px;gap:16px;border-radius:18px}.sv-l{gap:14px}.sv-c{width:56px;height:56px}.sv-ago{margin-top:8px;font-size:12px}.sv-t{gap:8px}.sv-k{flex:1 1 auto;padding:10px 12px;border-radius:12px}.sv-k b{font-size:18px}.sv-k small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#update.go .sv-k,#update.go .sv-p,.sv-c .syn{animation:none}}
 .end{text-align:center;background:var(--bg2);border-top:1px solid var(--ln);position:relative;overflow:hidden;isolation:isolate}
 .end .wrap{position:relative;z-index:1}
 .end:before,.end:after{content:"";position:absolute;z-index:0;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;will-change:transform}
@@ -484,8 +506,8 @@ nav .wrap{padding:8px 14px;gap:12px}
 .sum>span:first-child,.sum .chev{display:none}
 .kpis{gap:12px;font-size:12px}
 .kpis b{font-size:13px;margin:0 4px}
-.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 10px 12px;align-items:stretch}
-.rm{padding:10px;gap:8px;border-radius:12px;grid-template-rows:auto 1fr auto}
+.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 10px 12px}
+.rm{padding:10px;gap:8px;border-radius:12px}
 .rm-ic{display:none}
 .rm-h{gap:6px}
 .rm-n b{font-size:14px}
@@ -502,7 +524,7 @@ nav .wrap{padding:8px 14px;gap:12px}
 .acts{justify-content:space-around;padding:0}
 .acts em{display:none}
 .acts .ic{width:18px;height:18px}
-.rm-p{flex-direction:column;align-items:stretch;gap:8px;align-self:end}
+.rm-p{gap:8px}.rm-p>div{padding:8px;border-radius:9px}
 .rm-p .v{font-size:16px}
 .act{min-height:34px;padding:6px 10px;font-size:13px}
 .navb{padding:6px}
@@ -807,6 +829,22 @@ footer ul{gap:6px}
   </div>
 </section>
 
+<section class="band upd" id="update" hidden>
+  <div class="wrap">
+    <div class="sv">
+      <div class="sv-l">
+        <span class="sv-c" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g class="syn"><path d="M8 40A32 32 0 0 1 66 21.5M67 8V22H53" stroke="#2ee6c5"/><path d="M72 40A32 32 0 0 1 14 58.5M13 72V58H27" stroke="#3b9cff"/></g><circle cx="40" cy="40" r="17" fill="#0d1019" stroke="#2e3547" stroke-width="2"/><path d="M40 30V40L47 44" stroke="#eef0f6" stroke-width="4"/></svg></span>
+        <div>
+          <h2 data-en="Last Website Update">آخر تحديث للموقع</h2>
+          <span class="sv-ago" id="updAgo"></span>
+        </div>
+      </div>
+      <time class="sv-t" id="updT"></time>
+      <span class="sv-p" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="manage" style="background:var(--bg2);border-block:1px solid var(--ln)">
   <div class="wrap">
     <div class="ph">
@@ -945,12 +983,25 @@ function stats(){
   document.getElementById('ringT').textContent=Math.round(occ*100)+'%';
   document.getElementById('occT').textContent=L('4 غرف مشغولة من 6','4 Of 6 Rooms Busy');
 }
+const updated=new Date(document.lastModified);
+function lastUpdate(){
+  if(isNaN(updated))return;
+  const loc=L('ar-EG-u-nu-latn','en-US'),f=o=>new Intl.DateTimeFormat(loc,o).format(updated);
+  const h=updated.getHours(),two=n=>String(n).padStart(2,'0');
+  const tile=(c,d,v,s)=>`<span class="sv-k" style="--c:var(${c});--d:${d}"><small>${s}</small><b>${v}</b></span>`;
+  const t=document.getElementById('updT');
+  t.dateTime=updated.toISOString();
+  t.innerHTML=tile('--tri',0,`${updated.getDate()} ${f({month:lang==='en'?'short':'long'})} ${updated.getFullYear()}`,f({weekday:'long'}))+tile('--crs',1,`<span class="num">${h%12||12}:${two(updated.getMinutes())}</span> ${h<12?L('صباحاً','AM'):L('مساءً','PM')}`,L('الساعة','Time'));
+  const m=Math.max(0,Math.floor((Date.now()-updated)/6e4)),[n,u]=m<60?[m,'minute']:m<1440?[Math.floor(m/60),'hour']:m<43200?[Math.floor(m/1440),'day']:[Math.floor(m/43200),'month'];
+  document.getElementById('updAgo').textContent=m<1?L('دلوقتي','Just Now'):new Intl.RelativeTimeFormat(loc).format(-n,u).replace(/\b[a-z]/g,c=>c.toUpperCase());
+  document.getElementById('update').hidden=false;
+}
 function applyLang(){
   const h=document.documentElement;
   h.lang=lang;h.dir=lang==='en'?'ltr':'rtl';
   document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=lang==='en'?e.dataset.en:e.dataset.ar});
   document.getElementById('lang').textContent=lang==='en'?'العربية':'English';
-  chips();navb();stats();tick();
+  chips();navb();stats();tick();lastUpdate();
 }
 document.getElementById('lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('xo-lang',lang)}catch(e){}applyLang()});
 const tip=(b,m,ms=2600)=>{b.dataset.msg=m;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(b._t);if(ms)b._t=setTimeout(()=>b.classList.remove('pop'),ms)};
@@ -1007,6 +1058,10 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
 }
 paintIcons();
 applyLang();
+{
+  const up=document.getElementById('update');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){up.classList.add('go');io.disconnect()}},{threshold:.3});io.observe(up)}
+}
 setInterval(tick,1000);
 }
 </script>
