@@ -38,7 +38,7 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px "Exo 2",system-ui,sans-serif;color:var(--ink)}
-.logo svg{height:36px;width:auto;display:block;overflow:visible}
+.logo svg{height:46px;width:auto;display:block}
 .hero-logo{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin-inline:auto;display:grid;place-items:center;pointer-events:none}
 .hero-logo>*{grid-area:1/1}
 .glow{width:80%;height:80%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cir) 45%,transparent),color-mix(in srgb,var(--tri) 18%,transparent) 55%,transparent);animation:pulse 4s ease-in-out infinite}
@@ -68,7 +68,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center;margin-bottom:40px}
 .hero-top .cta{margin-top:28px}
 .hero-top .lead{margin-top:16px}
-@media(min-width:761px){.hero{padding-top:0}.hero-top{min-height:calc(100svh - 72px);padding-block:clamp(12px,2.5svh,32px);margin-bottom:24px}.hero-top h1{font-size:clamp(40px,min(5.6vw,8.6svh),80px)}.hero-top .lead{font-size:clamp(15px,min(1.4vw,2.3svh),20px);margin-top:clamp(8px,1.8svh,16px)}.hero-top .cta{margin-top:clamp(14px,2.8svh,28px)}.hero-top .dl{margin-top:clamp(14px,3svh,30px);gap:clamp(8px,1.4svh,12px)}.hero-top .dl-meta{gap:clamp(2px,.6svh,6px)}.hero-logo{max-width:min(680px,calc(100svh - 150px))}}
+@media(min-width:761px){.hero{padding-top:0}.hero-top{min-height:calc(100svh - 72px);padding-block:clamp(12px,2.5svh,32px);margin-bottom:24px}.hero-top h1{font-size:clamp(40px,min(5.6vw,8.6svh),80px)}.hero-top .lead{font-size:clamp(15px,min(1.4vw,2.3svh),20px);margin-top:clamp(8px,1.8svh,16px)}.hero-top .cta{margin-top:clamp(14px,2.8svh,28px)}.hero-top .dl{margin-top:clamp(14px,3svh,30px);gap:clamp(8px,1.4svh,12px)}.hero-logo{max-width:min(680px,calc(100svh - 150px))}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;color:var(--mut);font-size:14px}
 .plat span{border:1px solid var(--ln);border-radius:99px;padding:4px 12px}
@@ -76,43 +76,39 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .dl-h{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
 .dl-h:after{content:"";height:1px;flex:0 1 90px;background:linear-gradient(90deg,var(--ln),transparent)}
 [dir=rtl] .dl-h:after{background:linear-gradient(270deg,var(--ln),transparent)}
-.dl-row{display:flex;flex-wrap:wrap;gap:12px}
-.store{position:relative;display:inline-flex;align-items:center;gap:12px;min-width:176px;padding:10px 16px 10px 14px;border-radius:14px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--sv),var(--sf));color:var(--ink);font:inherit;text-decoration:none;cursor:pointer;text-align:start;transition:transform .2s,border-color .2s,box-shadow .2s}
-[dir=rtl] .store{padding:10px 14px 10px 16px}
+.dl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px}
+.store{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px 9px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer;text-align:start;transition:transform .2s,border-color .2s,box-shadow .2s}
 .store:hover{transform:translateY(-2px);border-color:var(--mut);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .store:focus-visible{outline:2px solid var(--tri);outline-offset:2px}
 .store .br{width:28px;height:28px;flex:none;fill:currentColor}
-.store .tx{display:flex;flex-direction:column;line-height:1.15}
-.store .tx small{font-size:11px;color:var(--mut);font-weight:600}
-.store .tx b{font-size:18px;font-weight:800;letter-spacing:.01em}
-.store.win{border-color:color-mix(in srgb,var(--crs) 55%,var(--ln));background:linear-gradient(135deg,color-mix(in srgb,var(--crs) 24%,var(--sf)),color-mix(in srgb,var(--sq) 18%,var(--sf)));box-shadow:0 0 0 0 color-mix(in srgb,var(--crs) 40%,transparent);animation:winPulse 2.8s ease-out infinite}
+.store .tx{display:flex;flex-direction:column;justify-content:center;min-height:38px;gap:3px;line-height:1.2}
+.store .tx small{font-size:12px;white-space:nowrap;color:var(--mut);font-weight:600}
+.store .tx b{font-size:17px;font-weight:800}
 .store.win .br{fill:var(--crs)}
-.store.win:hover{border-color:var(--crs);box-shadow:0 12px 34px color-mix(in srgb,var(--crs) 30%,transparent)}
-.store .go{margin-inline-start:auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--crs);color:#06111f}
-.store .go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.store.win:hover{border-color:var(--crs)}
+.store .go{margin-inline-start:auto;flex:none;display:grid;place-items:center;color:var(--mut);transition:color .2s}
+.store .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.store:hover .go{color:var(--ink)}
 .store.win:hover .go svg{animation:dlBob .7s ease-in-out infinite alternate}
-.store.and{border-color:color-mix(in srgb,var(--ok) 50%,var(--ln));background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 18%,var(--sf)),color-mix(in srgb,var(--tri) 12%,var(--sf)))}
 .store.and .br{fill:var(--ok)}
-.store.and .go{background:var(--ok)}
-.store.and:hover{border-color:var(--ok);box-shadow:0 12px 34px color-mix(in srgb,var(--ok) 26%,transparent)}
+.store.and:hover{border-color:var(--ok)}
 .store.and:hover .go svg{animation:dlBob .7s ease-in-out infinite alternate}
-.dl-meta{display:flex;flex-direction:column;gap:6px}
 .dl-note a{color:var(--tri);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.dl-direct{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--busy)}
-.dl-direct:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--busy);flex:none}
-.store.soon .br{opacity:.8}
-.store.soon .tx b{color:color-mix(in srgb,var(--ink) 80%,var(--mut))}
-.tag-s{position:absolute;top:-9px;inset-inline-end:10px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--busy);color:#241400;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.store .up{order:1;flex:1 0 100%;display:flex;align-items:center;gap:5px;min-height:30px;padding-top:8px;border-top:1px solid var(--ln);line-height:1.2;font-size:12px;white-space:nowrap}
+.store .up b{color:var(--ok);font-weight:700}
+.store .up small{font-size:12px;color:var(--mut)}
+.store.soon .br,.store.soon .tx b{opacity:.6}
+.store.soon{border-style:dashed;border-color:color-mix(in srgb,var(--busy) 45%,var(--ln));background:transparent}
+.store.soon .tag{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--busy);background:color-mix(in srgb,var(--busy) 16%,transparent)}
 .store:after{content:attr(data-msg);position:absolute;bottom:calc(100% + 14px);left:50%;transform:translate(-50%,6px) scale(.96);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .store:before{content:"";position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,6px) rotate(45deg);width:10px;height:10px;background:var(--ink);opacity:0;transition:.25s}
 .store.pop:after{opacity:1;transform:translate(-50%,0) scale(1)}
 .store.pop:before{opacity:1;transform:translate(-50%,0) rotate(45deg)}
 .store.soon.pop{animation:nudge .45s ease}
-.dl-note{font-size:12px;color:var(--mut)}
-@keyframes winPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crs) 45%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+.dl-note{font-size:13px;color:var(--mut)}
+@media(max-width:1320px){.dl-row{gap:8px}.store{flex-direction:column;flex-wrap:nowrap;gap:6px;padding:12px 6px 9px;text-align:center}.store .tx{align-items:center}.store .go{display:none}.store .up{flex:1 0 auto;align-self:stretch;flex-direction:column;justify-content:center;gap:2px;margin-top:3px;min-height:40px}}
 @keyframes dlBob{to{transform:translateY(2px)}}
 @keyframes nudge{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-@media(max-width:600px){.store{flex:1 1 100%}}
 .demo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--mut);font-size:14px}
 .live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:99px;padding:4px 12px}
 .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 1.6s ease-in-out infinite}
@@ -380,27 +376,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .hr small{font-size:10px;color:var(--mut)}
 .hr>span:last-child{font-size:12px;font-weight:700}
 @media(max-width:760px){.nw{grid-template-columns:minmax(0,1fr)}}
-.upd{padding-top:0}
-.sv{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;padding:28px 32px 34px;border-radius:24px;border:1px solid var(--ln);background:radial-gradient(50% 130% at 0% 0%,color-mix(in srgb,var(--tri) 16%,transparent),transparent 70%),radial-gradient(50% 130% at 100% 100%,color-mix(in srgb,var(--sq) 24%,transparent),transparent 70%),var(--sf)}
-.sv-l{display:flex;align-items:center;gap:20px}
-.sv-c{width:80px;height:80px;flex:none}
-.sv-c svg{width:100%;height:100%;display:block;overflow:visible}
-.sv-c .syn{transform-origin:40px 40px;animation:syn 4s cubic-bezier(.6,0,.2,1) infinite}
-@keyframes syn{60%,100%{transform:rotate(360deg)}}
-.sv-l h2{font-size:clamp(24px,2.8vw,34px)}
-.sv-ago{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:99px;padding:3px 12px}
-.sv-t{display:flex;align-items:stretch;gap:10px}
-.sv-k{display:grid;gap:2px;align-content:center;padding:14px 22px;border-radius:16px;background:var(--bg);border:1px solid var(--ln)}
-.sv-k b{font:800 26px/1.3 "Exo 2",Cairo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sv-k small{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
-.sv-p{position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--tri),var(--crs),var(--sq),var(--cir))}
-#update.go .sv-k{animation:svIn .6s cubic-bezier(.2,.9,.3,1.3) calc(var(--d)*110ms) both}
-#update.go .sv-p{transform-origin:left;animation:hrIn 1.4s ease-out both}
-[dir=rtl] #update.go .sv-p{transform-origin:right}
-@keyframes svIn{from{opacity:0;transform:perspective(500px) rotateX(-80deg) translateY(-10px)}}
-@media(max-width:1000px){.sv{grid-template-columns:minmax(0,1fr)}.sv-k{flex:1}}
-@media(max-width:600px){.sv{padding:18px 16px 22px;gap:16px;border-radius:18px}.sv-l{gap:14px}.sv-c{width:56px;height:56px}.sv-ago{margin-top:8px;font-size:12px}.sv-t{gap:8px}.sv-k{flex:1 1 auto;padding:10px 12px;border-radius:12px}.sv-k b{font-size:18px}.sv-k small{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#update.go .sv-k,#update.go .sv-p,.sv-c .syn{animation:none}}
 .end{text-align:center;background:var(--bg2);border-top:1px solid var(--ln);position:relative;overflow:hidden;isolation:isolate}
 .end .wrap{position:relative;z-index:1}
 .end:before,.end:after{content:"";position:absolute;z-index:0;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;will-change:transform}
@@ -478,24 +453,20 @@ h2{font-size:22px}
 h3{font-size:15px}
 .lead{font-size:14px}
 nav .wrap{padding:8px 14px;gap:12px}
-.logo svg{height:28px}
+.logo svg{height:40px}
 .lang{min-height:34px;padding:4px 12px;font-size:13px}
 .btn{min-height:40px;padding:8px 14px;font-size:14px}
 .ph{gap:8px;margin-bottom:18px}
-.hero-top{gap:12px;margin-bottom:20px}
-.hero-logo{max-width:190px}
+.hero{padding-top:0}
+.hero-top{gap:12px;min-height:calc(100svh - 61px);padding-block:12px;align-content:space-evenly;margin-bottom:20px}
+.hero-logo{max-width:clamp(110px,calc(100svh - 530px),300px)}
 .hero-top .lead{margin-top:10px}
 .hero-top .cta{margin-top:16px}
 .cta .btn{flex:1 1 0;justify-content:center}
 .dl{margin-top:18px;gap:8px}
-.dl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dl-row .store{min-width:0;flex-direction:column;justify-content:center;gap:4px;padding:10px 6px;text-align:center}
 .store .br{width:22px;height:22px}
-.store .tx{align-items:center}
-.store .tx small{font-size:10px}
-.store .tx b{font-size:14px}
-.store .go{display:none}
-.tag-s{top:-8px;inset-inline-end:6px;font-size:9px;padding:1px 6px}
+.store .tx small,.store .up,.store .up small{font-size:11px}
+.store .tx b{font-size:15px}
 .demo{gap:8px;margin-bottom:10px;font-size:12px}
 .app{border-radius:16px 16px 0 0}
 .bar{padding:10px 12px;gap:8px}
@@ -600,17 +571,11 @@ footer ul{gap:6px}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="XO">
-      <svg viewBox="0 16 382 94" fill="none" stroke="url(#xoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="XO">
-        <defs><linearGradient id="xoGrad" x1="0" y1="0" x2="382" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2ee6c5"/><stop offset=".35" stop-color="#3b9cff"/><stop offset=".65" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e040fb"/></linearGradient></defs>
-        <path d="M40 28H120C135 28 143 34 146 46L152 86C154 100 146 106 138 104 130 102 124 92 116 82 112 78 106 76 100 76H60C54 76 48 78 44 82 36 92 30 102 22 104 14 106 6 100 8 86L14 46C17 34 25 28 40 28Z"/>
-        <path d="M30 28C33 22 41 21 52 22L55 28M130 28C127 22 119 21 108 22L105 28"/>
-        <path d="M60 28V46Q60 52 66 52H94Q100 52 100 46V28M53 33V38M107 33V38"/>
-        <path d="M32.5 38H39.5V44.5H46V51.5H39.5V58H32.5V51.5H26V44.5H32.5Z"/>
-        <g stroke-width="3"><path d="M124 36 127.5 42H120.5Z"/><circle cx="134" cy="48" r="3.3"/><path d="M121 55 127 61M127 55 121 61"/><rect x="111" y="45" width="6" height="6"/><circle cx="80" cy="64" r="2.5"/></g>
-        <circle cx="60" cy="64" r="8"/><circle cx="100" cy="64" r="8"/>
-        <path d="M180 21.5V104.5"/>
-        <path d="M205 21.5H225.7L242 45.2 258.3 21.5H279L252.4 63 279 104.5H258.3L242 80.8 225.7 104.5H205L231.6 63Z"/>
-        <circle cx="338.5" cy="63" r="41.5"/><circle cx="338.5" cy="63" r="22"/>
+      <svg viewBox="99 322 932 544" role="img" aria-label="XO">
+        <defs><linearGradient id="xoFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0de7cd"/><stop offset="1" stop-color="#0b9992"/></linearGradient><path id="xoShape" fill-rule="evenodd" d="M135 353 247 353 340 485 428 353 545 353 407 565 563 782 440 782 341 640 237 782 117 782 272 560ZM525 575A244 235 0 1 1 1013 575A244 235 0 1 1 525 575ZM626 575A143 146 0 1 0 912 575A143 146 0 1 0 626 575Z"/></defs>
+        <g fill="#491048" stroke="#491048" stroke-width="32" stroke-linejoin="round"><use href="#xoShape" y="38"/><use href="#xoShape" y="29"/><use href="#xoShape" y="19"/><use href="#xoShape" y="10"/></g>
+        <use href="#xoShape" fill="#2a3246" stroke="#2a3246" stroke-width="32" stroke-linejoin="round"/>
+        <use href="#xoShape" fill="url(#xoFace)"/>
       </svg>
     </a>
     <div class="links">
@@ -640,25 +605,23 @@ footer ul{gap:6px}
           <div class="dl-row">
             <a class="store win" href="https://github.com/Begato22/xo.eg/releases/download/app/xo-windows.zip">
               <svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.3l8.2-1.1v7.9H2zM11.2 3.1L22 1.6v9.5H11.2zM2 12.1h8.2V20L2 18.9zM11.2 12.1H22v9.5l-10.8-1.5z"/></svg>
-              <span class="tx"><small data-en="Download For">حمّل لـ</small><b>Windows</b></span>
+              <span class="tx"><b>Windows</b><small data-en="Windows 10 Or 11">ويندوز 10 أو 11</small></span>
+              <span class="up"></span>
               <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
             </a>
             <a class="store and" href="https://github.com/Begato22/xo.eg/releases/download/app/xo-android-arm64.apk">
               <svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-              <span class="tx"><small data-en="Download For">حمّل لـ</small><b>Android</b></span>
+              <span class="tx"><b>Android</b><small data-en="Most Phones">لأغلب الموبايلات</small></span>
+              <span class="up"></span>
               <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
             </a>
             <button class="store soon" type="button" data-store="ios">
               <svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.06-.52 2.69-1.27z"/></svg>
-              <span class="tx"><small data-en="Download On">نزّله على</small><b>iOS</b></span>
-              <span class="tag-s" data-en="Soon">قريباً</span>
+              <span class="tx"><b>iOS</b></span>
+              <span class="up"><span class="tag" data-en="Coming Soon">قريباً</span></span>
             </button>
           </div>
-          <div class="dl-meta">
-            <span class="dl-direct" data-en="Direct Download Links For Now · Coming Soon To Google Play, App Store And Microsoft Store">روابط تحميل مباشر حالياً · وقريباً هيكون على Google Play و App Store و Microsoft Store</span>
-            <span class="dl-note"><span data-en="Android: For Most Phones (arm64) · Older Phone?">أندرويد: لأغلب الموبايلات (arm64) · موبايلك قديم؟</span> <a href="https://github.com/Begato22/xo.eg/releases/download/app/xo-android-arm32.apk" data-en="Download The arm32 Version">حمّل نسخة arm32</a></span>
-            <span class="dl-note"><span data-en="Windows 10 / 11 · 64-bit (zip)">ويندوز 10 / 11 · 64-بت (zip)</span> · <span data-en="iOS: Coming Soon">iOS: قريباً</span></span>
-          </div>
+          <span class="dl-note"><span data-en="Older Android Phone?">موبايلك الأندرويد قديم؟</span> <a href="https://github.com/Begato22/xo.eg/releases/download/app/xo-android-arm32.apk" data-en="Download The arm32 Version">حمّل نسخة arm32</a></span>
         </div>
       </div>
       <div class="hero-logo"><div class="glow"></div><div class="ring"></div><div class="sweep"></div><div class="ring r2"></div><div class="orb"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div><img class="lg" src="assets/logo.png" alt="XO"></div>
@@ -829,22 +792,6 @@ footer ul{gap:6px}
   </div>
 </section>
 
-<section class="band upd" id="update" hidden>
-  <div class="wrap">
-    <div class="sv">
-      <div class="sv-l">
-        <span class="sv-c" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g class="syn"><path d="M8 40A32 32 0 0 1 66 21.5M67 8V22H53" stroke="#2ee6c5"/><path d="M72 40A32 32 0 0 1 14 58.5M13 72V58H27" stroke="#3b9cff"/></g><circle cx="40" cy="40" r="17" fill="#0d1019" stroke="#2e3547" stroke-width="2"/><path d="M40 30V40L47 44" stroke="#eef0f6" stroke-width="4"/></svg></span>
-        <div>
-          <h2 data-en="Last Website Update">آخر تحديث للموقع</h2>
-          <span class="sv-ago" id="updAgo"></span>
-        </div>
-      </div>
-      <time class="sv-t" id="updT"></time>
-      <span class="sv-p" aria-hidden="true"></span>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="manage" style="background:var(--bg2);border-block:1px solid var(--ln)">
   <div class="wrap">
     <div class="ph">
@@ -983,18 +930,31 @@ function stats(){
   document.getElementById('ringT').textContent=Math.round(occ*100)+'%';
   document.getElementById('occT').textContent=L('4 غرف مشغولة من 6','4 Of 6 Rooms Busy');
 }
-const updated=new Date(document.lastModified);
+let builds={};
+const BUILDS=[['Windows','.store.win',/windows/i],['Android','.store.and',/android/i]];
 function lastUpdate(){
-  if(isNaN(updated))return;
-  const loc=L('ar-EG-u-nu-latn','en-US'),f=o=>new Intl.DateTimeFormat(loc,o).format(updated);
-  const h=updated.getHours(),two=n=>String(n).padStart(2,'0');
-  const tile=(c,d,v,s)=>`<span class="sv-k" style="--c:var(${c});--d:${d}"><small>${s}</small><b>${v}</b></span>`;
-  const t=document.getElementById('updT');
-  t.dateTime=updated.toISOString();
-  t.innerHTML=tile('--tri',0,`${updated.getDate()} ${f({month:lang==='en'?'short':'long'})} ${updated.getFullYear()}`,f({weekday:'long'}))+tile('--crs',1,`<span class="num">${h%12||12}:${two(updated.getMinutes())}</span> ${h<12?L('صباحاً','AM'):L('مساءً','PM')}`,L('الساعة','Time'));
-  const m=Math.max(0,Math.floor((Date.now()-updated)/6e4)),[n,u]=m<60?[m,'minute']:m<1440?[Math.floor(m/60),'hour']:m<43200?[Math.floor(m/1440),'day']:[Math.floor(m/43200),'month'];
-  document.getElementById('updAgo').textContent=m<1?L('دلوقتي','Just Now'):new Intl.RelativeTimeFormat(loc).format(-n,u).replace(/\b[a-z]/g,c=>c.toUpperCase());
-  document.getElementById('update').hidden=false;
+  const loc=L('ar-EG-u-nu-latn','en-US');
+  BUILDS.forEach(([n,sel])=>{
+    if(!builds[n])return;
+    const card=document.querySelector(sel),d=new Date(builds[n]);
+    const m=Math.max(0,Math.floor((Date.now()-d)/6e4)),[v,u]=m<60?[m,'minute']:m<1440?[Math.floor(m/60),'hour']:m<43200?[Math.floor(m/1440),'day']:[Math.floor(m/43200),'month'];
+    const ago=m<1?L('دلوقتي','Just Now'):new Intl.RelativeTimeFormat(loc).format(-v,u).replace(/\b[a-z]/g,x=>x.toUpperCase());
+    card.querySelector('.up').innerHTML=`<small>${L('آخر تحديث','Last Update')}</small><b>${ago}</b>`;
+    card.title=new Intl.DateTimeFormat(loc,{dateStyle:'long',timeStyle:'short'}).format(d);
+  });
+}
+async function loadBuilds(){
+  try{builds=JSON.parse(localStorage.getItem('xo-builds'))||{}}catch(e){}
+  lastUpdate();
+  try{
+    const res=await fetch('https://api.github.com/repos/Begato22/xo.eg/releases/tags/app');
+    if(!res.ok)return;
+    const {assets}=await res.json(),next={};
+    BUILDS.forEach(([n,,re])=>{const t=assets.filter(a=>re.test(a.name)).map(a=>a.updated_at).sort().pop();if(t)next[n]=t});
+    builds=next;
+    lastUpdate();
+    localStorage.setItem('xo-builds',JSON.stringify(builds));
+  }catch(e){}
 }
 function applyLang(){
   const h=document.documentElement;
@@ -1058,10 +1018,7 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
 }
 paintIcons();
 applyLang();
-{
-  const up=document.getElementById('update');
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){up.classList.add('go');io.disconnect()}},{threshold:.3});io.observe(up)}
-}
+loadBuilds();
 setInterval(tick,1000);
 }
 </script>
