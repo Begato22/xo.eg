@@ -579,19 +579,17 @@ footer ul{gap:6px}
 .xmas canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 .orbits{width:100%;height:100%;display:grid;place-items:center}
 .orbits>*{grid-area:1/1}
-.ev .orbits{-webkit-mask:radial-gradient(38% 21% at 50% 93%,transparent 72%,#000);mask:radial-gradient(38% 21% at 50% 93%,transparent 72%,#000)}
+.ev .orbits{-webkit-mask:radial-gradient(32% 18% at 50% 95%,transparent 72%,#000);mask:radial-gradient(32% 18% at 50% 95%,transparent 72%,#000)}
 .hny{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:1;width:max-content;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;color:var(--ink);font-weight:800;line-height:1.2;filter:drop-shadow(0 4px 12px rgba(0,0,0,.65))}
-.hny .greet{font-size:clamp(16px,1.6vw,24px)}
-.hny .yr{display:flex;align-items:center;gap:.05em;font-size:clamp(52px,min(5.4vw,11svh),88px);font-weight:800;line-height:1;text-shadow:0 1px #491048,0 2px #491048,0 3px #491048,0 4px #491048}
-.hny .yr>*{flex:none;font-style:normal;animation:hnyPop .6s cubic-bezier(.2,1.6,.4,1) calc(.4s + var(--i)*.14s) backwards}
-.hny .yr i:last-child{color:var(--tri)}
-.hny .yr svg{width:.8em;height:.8em;overflow:visible;margin-inline:.04em}
-.hny .yr circle{fill:none;stroke:var(--cir);stroke-width:7;transform-origin:center;animation:hnyBtn 2.4s ease-in-out 1.4s infinite}
-.hny .yr circle.sh{stroke:#491048;animation:none}
-.hny .yr circle.rp{stroke-width:2;opacity:0;animation-name:hnyRipple}
-@keyframes hnyPop{from{opacity:0;transform:translateY(.4em) scale(.3)}}
-@keyframes hnyBtn{0%,30%,100%{transform:none}12%{transform:scale(.84)}20%{transform:scale(1.07)}}
-@keyframes hnyRipple{0%,12%{opacity:0;transform:none}18%{opacity:.8}60%,100%{opacity:0;transform:scale(1.7)}}
+.hny .greet{--n:var(--cir);font-size:clamp(14px,1.35vw,21px);font-weight:600;color:#fff0fd;text-shadow:0 0 3px var(--n),0 0 9px var(--n),0 0 22px var(--n);animation:hnyOn 1.3s linear .2s backwards}
+.hny .yr{display:flex;align-items:center;gap:.06em;font-size:clamp(44px,min(4.4vw,9svh),72px);line-height:1}
+.hny .yr svg{--n:var(--tri);flex:none;height:1em;width:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .03em var(--n)) drop-shadow(0 0 .12em var(--n)) drop-shadow(0 0 .3em color-mix(in srgb,var(--n) 65%,transparent));animation:hnyOn 1.3s linear calc(.5s + var(--i)*.22s) backwards}
+.hny .yr svg.btn0{--n:var(--cir);height:.96em}
+.hny .yr svg>*{stroke:var(--n);stroke-width:5.4}
+.hny .yr svg>:last-child{stroke:#fff;stroke-width:2;opacity:.92}
+.hny .yr svg:last-child>*{animation:hnyFlick 7s linear 4s infinite}
+@keyframes hnyOn{0%,14%,24%,44%{opacity:.12}15%,23%{opacity:.75}45%,56%{opacity:1}57%,66%{opacity:.4}67%,100%{opacity:1}}
+@keyframes hnyFlick{0%,90%,94%,97%{opacity:1}91%,93%{opacity:.35}96%{opacity:.6}}
 .xmas[hidden],.hny[hidden]{display:none}
 @media(max-width:600px){
 .hero-logo{max-width:clamp(110px,calc(100svh - 545px),300px)}
@@ -616,8 +614,8 @@ footer ul{gap:6px}
 .hero-top .store{padding:8px 4px 6px;gap:4px}
 .hero-top .dl-note{font-size:11px}
 }
-@media(max-width:600px){.xmas{height:calc(100svh - 61px)}.hny .greet{font-size:14px}.hny .yr{font-size:46px}}
-@media(max-width:600px) and (max-height:720px){.hny{flex-direction:row;gap:8px;bottom:-8px}.hny .greet{font-size:14px}.hny .yr{font-size:30px}}
+@media(max-width:600px){.xmas{height:calc(100svh - 61px)}.hny .greet{font-size:13px}.hny .yr{font-size:38px}}
+@media(max-width:600px) and (max-height:720px){.hny{flex-direction:row;gap:8px;bottom:-8px}.hny .greet{font-size:13px}.hny .yr{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.hny *{animation:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}.ntf>div{animation:none!important}.ava *,.askd,.askd:before,.askd .ic,.end:before,.end:after,.hero-logo *,.shapes svg,#stats.go .bars .hi i:after,.st:after,.st .n,.fin *{animation:none!important}.fin .sq{stroke-dashoffset:0}.fin .pop{opacity:1}}
 </style>
@@ -1103,7 +1101,9 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
     const yr=document.getElementById('hnyY'),y=d.getFullYear()+(m===11?1:0);
     yr.setAttribute('aria-label',y);
     yr.parentNode.parentNode.classList.add('ev');
-    yr.innerHTML=[...String(y)].map((n,i)=>n==='0'?`<svg viewBox="0 0 40 40" style="--i:${i}"><circle class="sh" cx="20" cy="23" r="16"/><circle class="rp" cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="16"/></svg>`:`<i style="--i:${i}">${n}</i>`).join('');
+    // Neon tubes: each digit is one bent tube, and 0 is the controller's circle button.
+    const tube=['<circle cx="22" cy="22" r="17"/>','<path d="M9 12 17 5V39"/>','<path d="M5 14a10 9 0 0 1 20 0C25 23 5 28 5 39H25"/>','<path d="M5 5H24L13 18A10.5 10.5 0 1 1 5 34"/>','<path d="M20 39V5L4 29H26"/>','<path d="M24 5H8L6 20C18 14 26 20 26 28 26 40 10 42 5 34"/>','<path d="M21 5C10 12 5 20 5 29A10 10 0 1 0 25 29 10 10 0 0 0 5 29"/>','<path d="M5 5H25L12 39"/>','<path d="M15 21a8 8 0 1 1 .1 0ZM15 21a9.5 9 0 1 1-.1 0Z"/>','<path d="M9 39C20 32 25 24 25 15A10 10 0 1 0 5 15 10 10 0 0 0 25 15"/>'];
+    yr.innerHTML=[...String(y)].map((n,i)=>`<svg ${n==='0'?'class="btn0" viewBox="0 0 44 44"':'viewBox="0 0 30 44"'} style="--i:${i}">${tube[n]+tube[n]}</svg>`).join('');
     const cv=box.querySelector('canvas'),c=cv.getContext('2d');
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cols=['#2ee6c5','#e040fb','#3b9cff','#ff9f1c','#f85959'],rnd=(a,b)=>a+Math.random()*(b-a);
