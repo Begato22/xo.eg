@@ -466,7 +466,7 @@ nav .wrap{padding:8px 14px;gap:12px}
 .ph{gap:8px;margin-bottom:18px}
 .hero{padding-top:0}
 .hero-top{gap:12px;min-height:calc(100svh - 61px);padding-block:12px;align-content:space-evenly;margin-bottom:20px}
-.hero-logo{max-width:clamp(110px,calc(100svh - 530px),300px)}
+.hero-logo{max-width:clamp(110px,calc(100svh - 570px),300px)}
 .hero-top .lead{margin-top:10px}
 .hero-top .cta{margin-top:16px}
 .cta .btn{flex:1 1 0;justify-content:center}
@@ -565,6 +565,30 @@ footer h4{margin-bottom:8px}
 footer ul{gap:6px}
 .fbot{margin-top:20px;padding:14px 0}
 }
+.hero{position:relative}
+.hero>.wrap{position:relative;z-index:1}
+.xmas{position:absolute;inset:0 0 auto;height:calc(100svh - 72px);overflow:hidden;pointer-events:none;direction:ltr}
+.xmas canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.xmas svg{position:absolute;top:0;left:0;width:100%;height:60px}
+.xmas .wire{fill:none;stroke:#3b445a;stroke-width:1.5}
+.xmas .halo{opacity:.28;animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:.08}50%{opacity:.38}}
+.hny{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:1;white-space:nowrap;padding:6px 18px;border-radius:99px;font-weight:800;font-size:clamp(12px,1.3vw,18px);color:var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid color-mix(in srgb,var(--tri) 55%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--tri) 30%,transparent)}
+.xmas[hidden],.hny[hidden]{display:none}
+@media(max-width:600px) and (max-height:720px){
+.hero-top{gap:8px;padding-block:8px}
+.hero-logo{max-width:clamp(84px,calc(100svh - 510px),200px)}
+.hero-top h1{font-size:clamp(21px,6.9vw,28px)}
+.hero-top .lead{font-size:clamp(12px,3.6vw,14px);line-height:1.45;margin-top:6px}
+.hero-top .cta{gap:8px;margin-top:10px}
+.hero-top .cta .btn,.hero-top .cta .btn[href="#guide"]{flex:1 1 0;padding:8px 4px;font-size:clamp(11px,3.3vw,13px);white-space:nowrap}
+.hero-top .cta .ic{display:none}
+.hero-top .dl{margin-top:10px;gap:6px}
+.hero-top .store{padding:8px 4px 6px;gap:4px}
+.hero-top .dl-note{font-size:12px}
+}
+@media(max-width:600px){.xmas{height:calc(100svh - 61px)}.xmas svg{height:40px}.hny{padding:3px 12px;bottom:0}}
+@media(prefers-reduced-motion:reduce){.xmas .halo{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}.ntf>div{animation:none!important}.ava *,.askd,.askd:before,.askd .ic,.end:before,.end:after,.hero-logo *,.shapes svg,#stats.go .bars .hi i:after,.st:after,.st .n,.fin *{animation:none!important}.fin .sq{stroke-dashoffset:0}.fin .pop{opacity:1}}
 </style>
 </head>
@@ -600,6 +624,7 @@ footer ul{gap:6px}
 </nav>
 
 <header class="band hero" id="top">
+  <div class="xmas" id="xmas" aria-hidden="true" hidden><canvas></canvas><svg></svg></div>
   <div class="wrap">
     <div class="hero-top">
       <div>
@@ -634,7 +659,7 @@ footer ul{gap:6px}
           <span class="dl-note"><span data-en="Older Android Phone?">موبايلك الأندرويد قديم؟</span> <a href="https://github.com/Begato22/xo.eg/releases/download/app/xo-android-arm32.apk" data-en="Download The arm32 Version">حمّل نسخة arm32</a></span>
         </div>
       </div>
-      <div class="hero-logo"><div class="glow"></div><div class="ring"></div><div class="sweep"></div><div class="ring r2"></div><div class="orb"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div><img class="lg" src="assets/logo.png" alt="XO"></div>
+      <div class="hero-logo"><div class="glow"></div><div class="ring"></div><div class="sweep"></div><div class="ring r2"></div><div class="orb"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div><img class="lg" src="assets/logo.png" alt="XO"><span class="hny" id="hny" hidden><span data-en="Happy New Year">سنة سعيدة</span> <span class="num" id="hnyY"></span></span></div>
     </div>
 
     <div class="demo"><span class="live" data-en="Live Demo">عرض حي</span><span data-en="Try the filters and watch the timers. Rooms and prices are examples.">جرّب الفلاتر وتابع العدادات. الغرف والأسعار أمثلة.</span></div>
@@ -1038,6 +1063,66 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
   const go=()=>{st.classList.add('go');document.getElementById('ring').style.strokeDashoffset=0};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))go();
   else{const io=new IntersectionObserver((es)=>{if(es.some(e=>e.isIntersecting)){go();countK();io.disconnect()}},{threshold:.2});io.observe(st)}
+}
+{
+  // New Year season: shows by itself from 15 December to 10 January, every year.
+  const d=new Date(),m=d.getMonth(),day=d.getDate(),box=document.getElementById('xmas');
+  if((m===11&&day>=15)||(m===0&&day<=10)){
+    box.hidden=false;
+    document.getElementById('hny').hidden=false;
+    document.getElementById('hnyY').textContent=d.getFullYear()+(m===11?1:0);
+    const cv=box.querySelector('canvas'),svg=box.querySelector('svg'),c=cv.getContext('2d');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cols=['#2ee6c5','#e040fb','#3b9cff','#ff9f1c','#f85959'],rnd=(a,b)=>a+Math.random()*(b-a);
+    let w=0,h=0,flakes=[],sparks=[],raf=0,last=0,next=900,seen=true;
+    const lights=()=>{
+      const n=Math.max(3,Math.round(w/240)),s=w/n,sag=w<600?16:30;let o='',k=0;
+      for(let i=0;i<n;i++){
+        const x=i*s;
+        o+=`<path class="wire" d="M${x} 0Q${x+s/2} ${sag*2} ${x+s} 0"/>`;
+        for(const t of [.14,.38,.62,.86]){const bx=x+s*t,by=4*sag*t*(1-t)+5,q=cols[k++%5];o+=`<circle class="halo" cx="${bx}" cy="${by}" r="11" fill="${q}" style="animation-delay:${-(k%7)*.45}s"/><circle cx="${bx}" cy="${by}" r="3.6" fill="${q}"/>`}
+      }
+      svg.innerHTML=o;
+    };
+    const flake=y=>{const z=Math.random();return{x:rnd(0,w),y,r:.9+z*2.5,v:18+z*42,a:.3+z*.55,p:rnd(0,6.3),s:rnd(.4,1.1)}};
+    const size=()=>{
+      const nw=box.clientWidth,nh=box.clientHeight;
+      if(nw===w&&nh===h)return;
+      const q=Math.min(devicePixelRatio||1,2);w=nw;h=nh;cv.width=w*q;cv.height=h*q;c.setTransform(q,0,0,q,0,0);
+      flakes=Array.from({length:Math.round(Math.min(170,Math.max(55,w*h/8500)))},()=>flake(rnd(0,h)));
+      lights();draw(0);
+    };
+    const burst=()=>{
+      const x=rnd(w*.08,w*.92),y=rnd(h*.1,h*.42),q=cols[Math.floor(rnd(0,5))],n=w<600?26:44,f=w<600?85:150;
+      for(let i=0;i<n;i++){const a=i/n*6.283,v=f*rnd(.55,1);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,q})}
+    };
+    const draw=dt=>{
+      c.clearRect(0,0,w,h);
+      sparks=sparks.filter(p=>(p.l-=dt/1.5)>0);
+      c.lineWidth=2;c.lineCap='round';
+      for(const p of sparks){
+        const k=Math.exp(-1.5*dt);p.vx*=k;p.vy=p.vy*k+45*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+        c.globalAlpha=p.l*.75;c.strokeStyle=p.q;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.09,p.y-p.vy*.09);c.stroke();
+      }
+      c.fillStyle='#fff';
+      for(const f of flakes){
+        f.p+=f.s*dt;f.y+=f.v*dt;f.x+=Math.sin(f.p)*14*dt;
+        if(f.y>h+5)Object.assign(f,flake(-5));
+        c.globalAlpha=f.a;c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fill();
+      }
+      c.globalAlpha=1;
+    };
+    const loop=t=>{
+      const dt=Math.min(.05,(t-last)/1000);last=t;next-=dt*1000;
+      if(next<0){burst();next=rnd(1800,3600)}
+      draw(dt);raf=requestAnimationFrame(loop);
+    };
+    const run=()=>{cancelAnimationFrame(raf);if(seen&&!still&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}};
+    size();run();
+    addEventListener('resize',size);
+    document.addEventListener('visibilitychange',run);
+    if('IntersectionObserver' in window)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()}).observe(box);
+  }
 }
 paintIcons();
 applyLang();
