@@ -452,6 +452,12 @@ footer a:hover{color:var(--tri)}
 .gd .mc{align-content:center}
 .gd .btn{justify-content:center;margin-top:6px}
 .gd .btn .ic{width:18px;height:18px;padding:0;background:none;color:inherit}
+.pdfc{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--tri) 45%,var(--ln));background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--tri) 22%,transparent),transparent 70%),var(--sf)}
+.pgs{position:relative;display:block;width:min(100%,360px);aspect-ratio:1.28;margin:0 auto 6px}
+.pgs img{position:absolute;inset-inline:0;margin:auto;bottom:4%;width:78%;height:auto;border-radius:8px;border:1px solid #ffffff2e;box-shadow:0 12px 28px #0009;transition:transform .35s ease;transform-origin:50% 100%}
+.pgs img:nth-child(1){transform:translate(9%,-24%) rotate(7deg)}.pgs img:nth-child(2){transform:translate(-9%,-13%) rotate(-6deg)}
+.pgs:hover img:nth-child(1),.pgs:focus-visible img:nth-child(1){transform:translate(12%,-30%) rotate(10deg)}.pgs:hover img:nth-child(2),.pgs:focus-visible img:nth-child(2){transform:translate(-12%,-17%) rotate(-9deg)}.pgs:hover img:nth-child(3){transform:translateY(-2%)}
+@media(prefers-reduced-motion:reduce){.pgs img{transition:none}}
 @media(max-width:900px){.gd{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
 @media(max-width:1000px){.p4,.dash,.ux{grid-template-columns:repeat(2,minmax(0,1fr))}.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}nav .lang{margin-inline-start:auto}}
@@ -887,7 +893,7 @@ footer ul{gap:6px}
     </div>
     <div class="gd">
       <video controls preload="none" playsinline poster="guide/poster.jpg" src="guide/XO-tutorial.mp4" aria-label="XO tutorial"></video>
-      <div class="mc" style="--c:var(--tri)"><span class="ic" data-i="book"></span><h3 data-en="The PDF Guide">الدليل PDF</h3><p data-en="18 pages with pictures of every screen. Keep it on your phone or print it for your staff.">18 صفحة بصور كل الشاشات. خليه على موبايلك أو اطبعه للموظفين.</p><a class="btn pri" href="guide/XO-guide.pdf" target="_blank" rel="noopener"><span class="ic" data-i="book"></span><span data-en="Open The Guide">افتح الدليل</span></a><a class="btn" href="guide/XO-tutorial.mp4" target="_blank" rel="noopener"><span class="ic" data-i="play"></span><span data-en="Open The Video">افتح الفيديو لوحده</span></a></div>
+      <div class="mc pdfc" style="--c:var(--tri)"><a class="pgs" href="guide/XO-guide.pdf" target="_blank" rel="noopener" aria-label="PDF"><img src="guide/p3.webp" alt="" loading="lazy" width="640" height="452"><img src="guide/p2.webp" alt="" loading="lazy" width="640" height="452"><img src="guide/p1.webp" alt="" loading="lazy" width="640" height="452"></a><h3 data-en="The PDF Guide">الدليل PDF</h3><p data-en="18 pages with pictures of every screen. Keep it on your phone or print it for your staff.">18 صفحة بصور كل الشاشات. خليه على موبايلك أو اطبعه للموظفين.</p><a class="btn pri" href="guide/XO-guide.pdf" target="_blank" rel="noopener"><span class="ic" data-i="book"></span><span data-en="Open The Guide">افتح الدليل</span></a></div>
     </div>
   </div>
 </section>
