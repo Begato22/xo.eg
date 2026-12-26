@@ -20,7 +20,7 @@
 :root{color-scheme:dark;--bg:#0d1019;--bg2:#121725;--sf:#1a1f2c;--sv:#232939;--ln:#2e3547;--ink:#eef0f6;--mut:#9aa3b8;--tri:#2ee6c5;--cir:#e040fb;--crs:#3b9cff;--sq:#8b5cf6;--sec:#00a2ff;--ok:#2ecc71;--busy:#ff9f1c;--bad:#f85959}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo","Exo 2",system-ui,sans-serif;overflow-x:clip}
 [lang=en] body{font-family:"Exo 2","Cairo",system-ui,sans-serif}
 a{color:inherit}
@@ -106,6 +106,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .store.pop:after{opacity:1;transform:translate(-50%,0) scale(1)}
 .store.pop:before{opacity:1;transform:translate(-50%,0) rotate(45deg)}
 .store.soon.pop{animation:nudge .45s ease}
+.store.mine{--m:var(--crs);border:1px solid var(--m);background:linear-gradient(160deg,color-mix(in srgb,var(--m) 26%,var(--sf)),color-mix(in srgb,var(--m) 8%,var(--sf)));box-shadow:0 0 22px color-mix(in srgb,var(--m) 28%,transparent)}
+.store.and.mine{--m:var(--ok)}
+.store.soon.mine{--m:var(--busy)}
+.store.mine .up{border-top-color:color-mix(in srgb,var(--m) 40%,transparent)}
+.store.mine .tx small,.store.mine .up,.store.mine .up small,.store.mine .go{color:var(--ink)}
+.store.mine .up b{color:var(--ok)}
+.store.soon.mine .br,.store.soon.mine .tx b{opacity:1}
 .dl-note{font-size:13px;color:var(--mut)}
 @media(max-width:1320px){.dl-row{gap:8px}.store{flex-direction:column;flex-wrap:nowrap;gap:6px;padding:12px 6px 9px;text-align:center}.store .tx{align-items:center}.store .go{display:none}.store .up{flex:1 0 auto;align-self:stretch;flex-direction:column;justify-content:center;gap:2px;margin-top:3px;min-height:40px}}
 @keyframes dlBob{to{transform:translateY(2px)}}
@@ -570,42 +577,48 @@ footer ul{gap:6px}
 .hero>.wrap{position:relative;z-index:1}
 .xmas{position:absolute;inset:0 0 auto;height:calc(100svh - 72px);overflow:hidden;pointer-events:none;direction:ltr}
 .xmas canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
-.hny{--gold:#ffc83d;position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:1;width:max-content;display:flex;align-items:center;gap:12px;white-space:nowrap;padding:9px 20px 9px 10px;border-radius:99px;color:var(--ink);background:linear-gradient(100deg,#2b2413,#171c2a 45%,#122a2c);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 30px color-mix(in srgb,var(--gold) 26%,transparent);overflow:hidden;animation:hnyIn .9s cubic-bezier(.2,1.5,.4,1) .5s backwards}
-[dir=rtl] .hny{padding:9px 10px 9px 20px}
-.hny:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.28) 50%,transparent 62%);transform:translateX(-110%);animation:hnyShine 7s ease-in-out infinite}
-.hny .cup{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#3b2900;background:radial-gradient(circle at 35% 28%,#fff0b8,var(--gold) 48%,#d98b0a);animation:hnyCup 7s ease-in-out infinite}
-.hny .cup svg{width:58%;height:58%}
-.hny .t{display:grid;gap:3px;line-height:1.25}
-.hny small{font-size:12px;font-weight:700;color:var(--gold)}
-.hny strong{display:flex;align-items:center;gap:7px;font-size:clamp(17px,1.5vw,22px);font-weight:800}
-.hny .t,.hny .yr,.hny .yr i{flex:none}
-.hny .yr{display:inline-flex;height:1.25em;overflow:hidden;color:var(--tri)}
-.hny .yr i{font-style:normal;display:block;height:1.25em;line-height:1.25em}
-.hny .yr i.r{animation:hnyRoll 7s cubic-bezier(.5,0,.2,1.25) infinite both}
-.hny .xp{height:4px;border-radius:9px;background:var(--ln);overflow:hidden}
-.hny .xp:before{content:"";display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--tri),var(--crs),var(--cir));transform-origin:left;animation:hnyXp 7s ease-in-out infinite both}
-[dir=rtl] .hny .xp:before{transform-origin:right}
-@keyframes hnyIn{from{opacity:0;transform:translateX(-50%) translateY(30px) scale(.4)}}
-@keyframes hnyXp{0%,6%{transform:scaleX(0)}26%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
-@keyframes hnyRoll{0%,25%{transform:none}33%,96%{transform:translateY(-50%)}100%{transform:none}}
-@keyframes hnyCup{0%,27%,45%,100%{transform:none}32%{transform:scale(1.16) rotate(-14deg)}37%{transform:scale(1.16) rotate(12deg)}41%{transform:scale(1.06) rotate(-6deg)}}
-@keyframes hnyShine{0%,30%{transform:translateX(-110%)}46%,100%{transform:translateX(110%)}}
+.orbits{width:100%;height:100%;display:grid;place-items:center}
+.orbits>*{grid-area:1/1}
+.ev .orbits{-webkit-mask:radial-gradient(38% 21% at 50% 93%,transparent 72%,#000);mask:radial-gradient(38% 21% at 50% 93%,transparent 72%,#000)}
+.hny{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:1;width:max-content;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;color:var(--ink);font-weight:800;line-height:1.2;filter:drop-shadow(0 4px 12px rgba(0,0,0,.65))}
+.hny .greet{font-size:clamp(16px,1.6vw,24px)}
+.hny .yr{display:flex;align-items:center;gap:.05em;font-size:clamp(52px,min(5.4vw,11svh),88px);font-weight:800;line-height:1;text-shadow:0 1px #491048,0 2px #491048,0 3px #491048,0 4px #491048}
+.hny .yr>*{flex:none;font-style:normal;animation:hnyPop .6s cubic-bezier(.2,1.6,.4,1) calc(.4s + var(--i)*.14s) backwards}
+.hny .yr i:last-child{color:var(--tri)}
+.hny .yr svg{width:.8em;height:.8em;overflow:visible;margin-inline:.04em}
+.hny .yr circle{fill:none;stroke:var(--cir);stroke-width:7;transform-origin:center;animation:hnyBtn 2.4s ease-in-out 1.4s infinite}
+.hny .yr circle.sh{stroke:#491048;animation:none}
+.hny .yr circle.rp{stroke-width:2;opacity:0;animation-name:hnyRipple}
+@keyframes hnyPop{from{opacity:0;transform:translateY(.4em) scale(.3)}}
+@keyframes hnyBtn{0%,30%,100%{transform:none}12%{transform:scale(.84)}20%{transform:scale(1.07)}}
+@keyframes hnyRipple{0%,12%{opacity:0;transform:none}18%{opacity:.8}60%,100%{opacity:0;transform:scale(1.7)}}
 .xmas[hidden],.hny[hidden]{display:none}
+@media(max-width:600px){
+.hero-logo{max-width:clamp(110px,calc(100svh - 545px),300px)}
+.hero-top h1{font-size:23px}
+.hero-top .lead{font-size:12.5px}
+.hero-top .cta .btn{font-size:12.5px;min-height:38px}
+.hero-top .dl-h{font-size:12px}
+.hero-top .store .tx b{font-size:13px}
+.hero-top .store .tx small,.hero-top .store .up,.hero-top .store .up small{font-size:10px}
+.hero-top .store.soon .tag{font-size:10.5px}
+.hero-top .dl-note{font-size:11.5px}
+}
 @media(max-width:600px) and (max-height:720px){
 .hero-top{gap:8px;padding-block:8px}
-.hero-logo{max-width:clamp(84px,calc(100svh - 510px),200px)}
-.hero-top h1{font-size:clamp(21px,6.9vw,28px)}
-.hero-top .lead{font-size:clamp(12px,3.6vw,14px);line-height:1.45;margin-top:6px}
+.hero-logo{max-width:clamp(96px,calc(100svh - 470px),230px)}
+.hero-top h1{font-size:clamp(19px,6vw,22px)}
+.hero-top .lead{font-size:12px;line-height:1.45;margin-top:6px}
 .hero-top .cta{gap:8px;margin-top:10px}
-.hero-top .cta .btn,.hero-top .cta .btn[href="#guide"]{flex:1 1 0;padding:8px 4px;font-size:clamp(11px,3.3vw,13px);white-space:nowrap}
+.hero-top .cta .btn,.hero-top .cta .btn[href="#guide"]{flex:1 1 0;padding:8px 4px;font-size:clamp(10.5px,3vw,12px);white-space:nowrap}
 .hero-top .cta .ic{display:none}
 .hero-top .dl{margin-top:10px;gap:6px}
 .hero-top .store{padding:8px 4px 6px;gap:4px}
-.hero-top .dl-note{font-size:12px}
+.hero-top .dl-note{font-size:11px}
 }
-@media(max-width:600px){.xmas{height:calc(100svh - 61px)}.hny,[dir=rtl] .hny{padding:5px 14px 5px 6px;gap:8px}[dir=rtl] .hny{padding:5px 6px 5px 14px}.hny .cup{width:34px;height:34px}.hny small{font-size:10px}.hny strong{font-size:15px;gap:5px}.hny .t{gap:1px}.hny .xp{height:3px}}
-@media(max-width:600px) and (max-height:720px){.hny small{display:none}.hny .cup{width:26px;height:26px}.hny strong{font-size:13px}.hny{bottom:-6px}}
-@media(prefers-reduced-motion:reduce){.hny,.hny *,.hny:after,.hny .xp:before{animation:none!important}.hny .yr i.r{transform:translateY(-50%)}}
+@media(max-width:600px){.xmas{height:calc(100svh - 61px)}.hny .greet{font-size:14px}.hny .yr{font-size:46px}}
+@media(max-width:600px) and (max-height:720px){.hny{flex-direction:row;gap:8px;bottom:-8px}.hny .greet{font-size:14px}.hny .yr{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.hny *{animation:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}.ntf>div{animation:none!important}.ava *,.askd,.askd:before,.askd .ic,.end:before,.end:after,.hero-logo *,.shapes svg,#stats.go .bars .hi i:after,.st:after,.st .n,.fin *{animation:none!important}.fin .sq{stroke-dashoffset:0}.fin .pop{opacity:1}}
 </style>
 </head>
@@ -676,7 +689,7 @@ footer ul{gap:6px}
           <span class="dl-note"><span data-en="Older Android Phone?">موبايلك الأندرويد قديم؟</span> <a href="https://github.com/Begato22/xo.eg/releases/download/app/xo-android-arm32.apk" data-en="Download The arm32 Version">حمّل نسخة arm32</a></span>
         </div>
       </div>
-      <div class="hero-logo"><div class="glow"></div><div class="ring"></div><div class="sweep"></div><div class="ring r2"></div><div class="orb"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div><img class="lg" src="assets/logo.png" alt="XO"><span class="hny" id="hny" hidden><span class="cup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5v1.5A3.5 3.5 0 0 0 7 11M17 6h3.5v1.5A3.5 3.5 0 0 1 17 11M12 15v4M8 20h8"/></svg></span><span class="t"><small data-en="New Level Unlocked">ليفل جديد اتفتح</small><strong><span data-en="Happy New Year">سنة سعيدة</span><span class="num yr" id="hnyY" role="img"></span></strong><span class="xp"></span></span></span></div>
+      <div class="hero-logo"><div class="orbits"><div class="glow"></div><div class="ring"></div><div class="sweep"></div><div class="ring r2"></div><div class="orb"><svg><use href="#s-tri"/></svg><svg><use href="#s-cir"/></svg><svg><use href="#s-crs"/></svg><svg><use href="#s-sq"/></svg></div></div><img class="lg" src="assets/logo.png" alt="XO"><span class="hny" id="hny" hidden><span class="greet" data-en="Happy New Year">سنة سعيدة</span><span class="num yr" id="hnyY" role="img"></span></span></div>
     </div>
 
     <div class="demo"><span class="live" data-en="Live Demo">عرض حي</span><span data-en="Try the filters and watch the timers. Rooms and prices are examples.">جرّب الفلاتر وتابع العدادات. الغرف والأسعار أمثلة.</span></div>
@@ -1087,9 +1100,10 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
   if((m===11&&day>=15)||(m===0&&day<=10)){
     box.hidden=false;
     document.getElementById('hny').hidden=false;
-    const yr=document.getElementById('hnyY'),y=d.getFullYear()+(m===11?1:0),was=String(y-1);
+    const yr=document.getElementById('hnyY'),y=d.getFullYear()+(m===11?1:0);
     yr.setAttribute('aria-label',y);
-    yr.innerHTML=[...String(y)].map((n,i)=>n===was[i]?`<i>${n}</i>`:`<i class="r" style="height:2.5em">${was[i]}<br>${n}</i>`).join('');
+    yr.parentNode.parentNode.classList.add('ev');
+    yr.innerHTML=[...String(y)].map((n,i)=>n==='0'?`<svg viewBox="0 0 40 40" style="--i:${i}"><circle class="sh" cx="20" cy="23" r="16"/><circle class="rp" cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="16"/></svg>`:`<i style="--i:${i}">${n}</i>`).join('');
     const cv=box.querySelector('canvas'),c=cv.getContext('2d');
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cols=['#2ee6c5','#e040fb','#3b9cff','#ff9f1c','#f85959'],rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1133,6 +1147,12 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
     document.addEventListener('visibilitychange',run);
     if('IntersectionObserver' in window)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()}).observe(box);
   }
+}
+{
+  // The visitor's own device comes first and stands out; the other downloads stay visible.
+  const ua=navigator.userAgent,os=/android/i.test(ua)?'and':/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'soon':/Windows NT/.test(ua)?'win':'';
+  const card=os&&document.querySelector('#dl .store.'+os);
+  if(card){card.classList.add('mine');card.parentNode.prepend(card)}
 }
 paintIcons();
 applyLang();
